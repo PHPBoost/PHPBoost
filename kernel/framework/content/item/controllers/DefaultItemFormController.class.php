@@ -5,7 +5,7 @@
  * @copyright   &copy; 2005-2026 PHPBoost
  * @license     https://www.gnu.org/licenses/gpl-3.0.html GNU/GPL-3.0
  * @author      Julien BRISWALTER <j1.seth@phpboost.com>
- * @version     PHPBoost 6.1 - last update: 2026 11 06
+ * @version     PHPBoost 6.1 - last update: 2026 12 01
  * @since       PHPBoost 6.0 - 2020 05 16
  * @author      xela <xela@phpboost.com>
  * @author      Sebastien LARTIGUE <babsolune@phpboost.com>
@@ -389,14 +389,21 @@ class DefaultItemFormController extends AbstractItemController
 				if (isset($attribute[$attribute_field]))
 				{
 					$value = (preg_match('/Choice/', $attribute[$attribute_field]['field_class'])) ? $this->form->get_value($id)->get_raw_value() : $this->form->get_value($id);
-					$value = ($attribute['is_url'] ? new Url($value) : $value);
+					if ($attribute['is_url'])
+					{
+						$value = new Url($value);
+					}
+					elseif ($attribute['is_array'])
+					{
+						$value = TextHelper::serialize($value);
+					}
 					$has_value = true;
 				}
 			}
 
 			if ($has_value)
             {
-				$this->get_item()->set_additional_property($id, $value);
+				$this->get_item()->set_additional_property($id, $value, false, $attribute['is_array']);
             }
             if ($id == 'views_number' && $this->is_duplication)
             {
