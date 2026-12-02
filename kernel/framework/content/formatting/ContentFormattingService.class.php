@@ -7,7 +7,7 @@
  * @copyright   &copy; 2005-2026 PHPBoost
  * @license     https://www.gnu.org/licenses/gpl-3.0.html GNU/GPL-3.0
  * @author      Benoit SAUTEL <ben.popeye@phpboost.com>
- * @version     PHPBoost 6.1 - last update: 2026 11 09
+ * @version     PHPBoost 6.1 - last update: 2026 12 02
  * @since       PHPBoost 3.0 - 2009 12 20
  * @author      Julien BRISWALTER <j1.seth@phpboost.com>
  * @author      Sebastien LARTIGUE <babsolune@phpboost.com>
@@ -80,14 +80,24 @@ class ContentFormattingService
 
 	private function get_existing_editor(string $editor): string
 	{
-		if (in_array($editor, self::get_editors_identifier()))
+		$editors = $this->get_editors_identifier();
+		if (in_array($editor, $editors, true))
 		{
 			return $editor;
 		}
-		else
+
+		$default_editor = ContentFormattingConfig::load()->get_default_editor();
+		if (in_array($default_editor, $editors, true))
 		{
-			return ContentFormattingConfig::load()->get_default_editor();
+			return $default_editor;
 		}
+
+		if (!empty($editors))
+		{
+			return $editors[0];
+		}
+
+		throw new RuntimeException('No content formatting editor is available.');
 	}
 
 	public function get_editors_identifier(): array
