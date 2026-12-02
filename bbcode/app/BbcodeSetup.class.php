@@ -11,9 +11,9 @@
 
 class BbcodeSetup extends DefaultModuleSetup
 {
-	public function uninstall(): mixed
+	public function uninstall(): void
 	{
-		return AppContext::get_content_formatting_service()->uninstall_editor('bbcode');
+		AppContext::get_content_formatting_service()->uninstall_editor('bbcode');
 	}
 }
 ?>
