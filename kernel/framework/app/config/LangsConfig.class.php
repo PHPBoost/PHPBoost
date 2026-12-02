@@ -74,7 +74,7 @@ class LangsConfig extends AbstractConfigData
 	 * Loads and returns the langs cached data.
 	 * @return LangsConfig The cached data
 	 */
-	public static function load(): LangsConfig
+	public static function load(): self
 	{
 		return ConfigManager::load(self::class, 'kernel', 'langs');
 	}

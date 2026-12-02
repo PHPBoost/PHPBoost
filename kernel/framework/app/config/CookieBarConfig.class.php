@@ -108,7 +108,7 @@ class CookieBarConfig extends AbstractConfigData
 	 * Returns the configuration.
 	 * @return CookieBarConfig
 	 */
-	public static function load(): CookieBarConfig
+	public static function load(): self
 	{
 		return ConfigManager::load(self::class, 'kernel', 'cookiebar-config');
 	}

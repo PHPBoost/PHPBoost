@@ -82,7 +82,7 @@ class GroupsCache implements CacheData
 	 * Loads and returns the groups cached data.
 	 * @return GroupsCache The cached data
 	 */
-	public static function load(): GroupsCache
+	public static function load(): self
 	{
 		return CacheManager::load(self::class, 'kernel', 'user_groups');
 	}

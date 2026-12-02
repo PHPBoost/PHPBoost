@@ -68,7 +68,7 @@ class CustomizationConfig extends AbstractConfigData
 	 * Returns the configuration.
 	 * @return CustomizationConfig
 	 */
-	public static function load(): CustomizationConfig
+	public static function load(): self
 	{
 		return ConfigManager::load(self::class, 'kernel', 'customization-config');
 	}

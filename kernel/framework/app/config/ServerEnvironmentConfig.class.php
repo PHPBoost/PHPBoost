@@ -190,7 +190,7 @@ class ServerEnvironmentConfig extends AbstractConfigData
 	 * Returns the configuration.
 	 * @return ServerEnvironmentConfig
 	 */
-	public static function load(): ServerEnvironmentConfig
+	public static function load(): self
 	{
 		return ConfigManager::load(self::class, 'kernel', 'server-environment-config');
 	}

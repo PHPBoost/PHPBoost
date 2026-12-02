@@ -146,7 +146,7 @@ class MailServiceConfig extends AbstractConfigData
 	 * Returns the configuration.
 	 * @return MailServiceConfig
 	 */
-	public static function load(): MailServiceConfig
+	public static function load(): self
 	{
 		return ConfigManager::load(self::class, 'kernel', 'mail-service');
 	}

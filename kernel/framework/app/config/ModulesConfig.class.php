@@ -89,7 +89,7 @@ class ModulesConfig extends AbstractConfigData
 	 * Loads and returns the modules cached data.
 	 * @return ModulesConfig The cached data
 	 */
-	public static function load(): ModulesConfig
+	public static function load(): self
 	{
 		return ConfigManager::load(self::class, 'kernel', 'modules');
 	}

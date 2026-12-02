@@ -104,7 +104,7 @@ class ExtendedFieldsCache implements CacheData
 	 * Loads and returns the extended_fields cached data.
 	 * @return ExtendedFieldsCache The cached data
 	 */
-	public static function load(): ExtendedFieldsCache
+	public static function load(): self
 	{
 		return CacheManager::load(self::class, 'kernel', 'extended-fields');
 	}

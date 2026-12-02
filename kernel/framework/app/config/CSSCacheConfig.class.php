@@ -52,7 +52,7 @@ class CSSCacheConfig extends AbstractConfigData
 	 * Returns the configuration.
 	 * @return CSSCacheConfig
 	 */
-	public static function load(): CSSCacheConfig
+	public static function load(): self
 	{
 		return ConfigManager::load(self::class, 'kernel', 'css-cache-config');
 	}

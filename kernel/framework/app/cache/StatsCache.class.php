@@ -49,7 +49,7 @@ class StatsCache implements CacheData
 	 * Loads and returns the stats cached data.
 	 * @return StatsCache The cached data
 	 */
-	public static function load(): StatsCache
+	public static function load(): self
 	{
 		return CacheManager::load(self::class, 'kernel', 'stats');
 	}

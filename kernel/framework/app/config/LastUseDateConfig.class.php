@@ -62,7 +62,7 @@ class LastUseDateConfig extends AbstractConfigData
 	 * Returns the configuration.
 	 * @return LastUseDateConfig
 	 */
-	public static function load(): LastUseDateConfig
+	public static function load(): self
 	{
 		return ConfigManager::load(self::class, 'kernel', 'last-use-date');
 	}

@@ -37,7 +37,7 @@ class MenusCache implements CacheData
 	 * Loads and returns the menus cached data.
 	 * @return MenusCache The cached data
 	 */
-	public static function load(): MenusCache
+	public static function load(): self
 	{
 		return CacheManager::load(self::class, 'kernel', 'menus');
 	}

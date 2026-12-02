@@ -151,7 +151,7 @@ class CommentsConfig extends AbstractConfigData
 	 * Returns the configuration.
 	 * @return CommentsConfig
 	 */
-	public static function load(): CommentsConfig
+	public static function load(): self
 	{
 		return ConfigManager::load(self::class, 'kernel', 'comments-config');
 	}

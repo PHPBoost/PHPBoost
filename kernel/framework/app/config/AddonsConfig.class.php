@@ -113,7 +113,7 @@ class AddonsConfig extends AbstractConfigData
 	 * Loads and returns the addons cached data.
 	 * @return AddonsConfig The cached data
 	 */
-	public static function load(): AddonsConfig
+	public static function load(): self
 	{
 		return ConfigManager::load(self::class, 'kernel', 'addons-config');
 	}

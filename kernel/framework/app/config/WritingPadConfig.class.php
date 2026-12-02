@@ -50,7 +50,7 @@ class WritingPadConfig extends AbstractConfigData
 	 * Returs the configuration.
 	 * @return WritingPadConfig The configuration
 	 */
-	public static function load(): WritingPadConfig
+	public static function load(): self
 	{
 		return ConfigManager::load(self::class, 'kernel', 'writing-pad');
 	}

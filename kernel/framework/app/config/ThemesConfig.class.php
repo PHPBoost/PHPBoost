@@ -113,7 +113,7 @@ class ThemesConfig extends AbstractConfigData
 	 * Loads and returns the themes cached data.
 	 * @return ThemesConfig The cached data
 	 */
-	public static function load(): ThemesConfig
+	public static function load(): self
 	{
 		return ConfigManager::load(self::class, 'kernel', 'themes');
 	}

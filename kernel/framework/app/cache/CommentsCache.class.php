@@ -105,7 +105,7 @@ class CommentsCache implements CacheData
 	 * Loads and returns the comments cached data.
 	 * @return CommentsCache The cached data
 	 */
-	public static function load(): CommentsCache
+	public static function load(): self
 	{
 		return CacheManager::load(self::class, 'kernel', 'comments');
 	}

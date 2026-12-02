@@ -59,7 +59,7 @@ class ContentFormattingConfig extends AbstractConfigData
      * Returns the configuration.
      * @return ContentFormattingConfig
      */
-    public static function load(): ContentFormattingConfig
+    public static function load(): self
     {
         return ConfigManager::load(self::class, 'kernel', 'content-formatting');
     }

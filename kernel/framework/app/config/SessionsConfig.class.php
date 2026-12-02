@@ -13,13 +13,13 @@
 
 class SessionsConfig extends AbstractConfigData
 {
-	const COOKIE_NAME = 'cookie_name';
+	const COOKIE_NAME             = 'cookie_name';
 	/** Duration of a session (in seconds). */
-	const SESSION_DURATION = 'session_duration';
+	const SESSION_DURATION        = 'session_duration';
 	/** Time during which the sessions is considered as active (the user is online) */
 	const ACTIVE_SESSION_DURATION = 'active_session_duration';
 	/** Duration of autoconnect cookie (in seconds). */
-	const AUTOCONNECT_DURATION = 'autoconnect_duration';
+	const AUTOCONNECT_DURATION    = 'autoconnect_duration';
 
 	public function get_cookie_name(): string
 	{
@@ -64,10 +64,10 @@ class SessionsConfig extends AbstractConfigData
 	public function get_default_values(): array
 	{
 		return [
-			self::COOKIE_NAME => 'session',
-			self::SESSION_DURATION => 3600,
+			self::COOKIE_NAME             => 'session',
+			self::SESSION_DURATION        => 3600,
 			self::ACTIVE_SESSION_DURATION => 300,
-			self::AUTOCONNECT_DURATION => 3600 * 24 * 30
+			self::AUTOCONNECT_DURATION    => 3600 * 24 * 30
 		];
 	}
 
@@ -75,7 +75,7 @@ class SessionsConfig extends AbstractConfigData
 	 * Returns the configuration.
 	 * @return SessionsConfig
 	 */
-	public static function load()
+	public static function load(): self
 	{
 		return ConfigManager::load(self::class, 'kernel', 'sessions-config');
 	}
@@ -83,7 +83,7 @@ class SessionsConfig extends AbstractConfigData
 	/**
 	 * Saves the configuration in the database. Has it become persistent.
 	 */
-	public static function save()
+	public static function save(): void
 	{
 		ConfigManager::save('kernel', self::load(), 'sessions-config');
 	}

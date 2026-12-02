@@ -80,7 +80,7 @@ class ErrorsConfig extends AbstractConfigData
 	 * Returns the configuration.
 	 * @return ErrorsConfig
 	 */
-	public static function load(): ErrorsConfig
+	public static function load(): self
 	{
 		return ConfigManager::load(self::class, 'kernel', 'errors-config');
 	}

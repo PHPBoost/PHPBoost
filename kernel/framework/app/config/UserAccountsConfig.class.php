@@ -503,7 +503,7 @@ class UserAccountsConfig extends AbstractConfigData
 	 * Returns the configuration.
 	 * @return UserAccountsConfig
 	 */
-	public static function load(): UserAccountsConfig
+	public static function load(): self
 	{
 		return ConfigManager::load(self::class, 'kernel', 'user-accounts');
 	}

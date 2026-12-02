@@ -628,7 +628,7 @@ class HtaccessFileCache implements CacheData
 	 * Loads and returns the groups cached data.
 	 * @return HtaccessFileCache The cached data
 	 */
-	public static function load(): HtaccessFileCache
+	public static function load(): self
 	{
 		return CacheManager::load(self::class, 'kernel', 'htaccess-file');
 	}

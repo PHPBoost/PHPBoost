@@ -43,7 +43,7 @@ class SmileysCache implements CacheData
 		return $this->smileys[$code_smiley];
 	}
 
-	public static function load(): SmileysCache
+	public static function load(): self
 	{
 		return CacheManager::load(self::class, 'kernel', 'smileys');
 	}

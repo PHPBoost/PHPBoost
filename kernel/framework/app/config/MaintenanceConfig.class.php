@@ -53,9 +53,6 @@ class MaintenanceConfig extends AbstractConfigData
 		$this->set_property(self::UNLIMITED_DURATION, $unlimited);
 	}
 
-	/**
-	 * @return Date
-	 */
 	public function get_end_date(): Date
 	{
 		return $this->get_property(self::END_DATE);
@@ -138,7 +135,7 @@ class MaintenanceConfig extends AbstractConfigData
 	 * Returns the configuration.
 	 * @return MaintenanceConfig
 	 */
-	public static function load()
+	public static function load(): self
 	{
 		return ConfigManager::load(self::class, 'kernel', 'maintenance');
 	}
@@ -146,7 +143,7 @@ class MaintenanceConfig extends AbstractConfigData
 	/**
 	 * Saves the configuration in the database. Has it become persistent.
 	 */
-	public static function save()
+	public static function save(): void
 	{
 		ConfigManager::save('kernel', self::load(), 'maintenance');
 	}

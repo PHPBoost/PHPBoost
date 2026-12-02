@@ -193,7 +193,7 @@ class UnreadContributionsCache implements CacheData
 	 * Loads and returns the unread contribution cached data.
 	 * @return UnreadContributionsCache The cached data
 	 */
-	public static function load(): UnreadContributionsCache
+	public static function load(): self
 	{
 		return CacheManager::load(self::class, 'kernel', 'unread-contributions');
 	}

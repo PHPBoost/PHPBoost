@@ -256,7 +256,7 @@ class ContentManagementConfig extends AbstractConfigData
 	 * Returns the configuration.
 	 * @return ContentManagementConfig
 	 */
-	public static function load(): ContentManagementConfig
+	public static function load(): self
 	{
 		return ConfigManager::load(self::class, 'kernel', 'content-management');
 	}

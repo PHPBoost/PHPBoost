@@ -95,7 +95,7 @@ class GraphicalEnvironmentConfig extends AbstractConfigData
 	 * Returns the configuration.
 	 * @return GraphicalEnvironmentConfig
 	 */
-	public static function load(): GraphicalEnvironmentConfig
+	public static function load(): self
 	{
 		return ConfigManager::load(self::class, 'kernel', 'graphical-environment-config');
 	}

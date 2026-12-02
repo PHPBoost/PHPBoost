@@ -110,7 +110,7 @@ class FileUploadConfig extends AbstractConfigData
 	 * Returns the configuration.
 	 * @return FileUploadConfig
 	 */
-	public static function load(): FileUploadConfig
+	public static function load(): self
 	{
 		return ConfigManager::load(self::class, 'kernel', 'file-upload-config');
 	}

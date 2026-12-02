@@ -192,7 +192,7 @@ class GeneralConfig extends AbstractConfigData
 		$this->set_property(self::OTHER_HOME_PAGE, $start_page);
 	}
 
-	public static function load(): GeneralConfig
+	public static function load(): self
 	{
 		return ConfigManager::load(self::class, 'kernel', 'general-config');
 	}

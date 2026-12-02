@@ -81,7 +81,7 @@ class SecurityConfig extends AbstractConfigData
 	 * Returns the configuration.
 	 * @return SecurityConfig
 	 */
-	public static function load(): SecurityConfig
+	public static function load(): self
 	{
 		return ConfigManager::load(self::class, 'kernel', 'security');
 	}

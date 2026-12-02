@@ -43,7 +43,7 @@ class AdministratorAlertCache implements CacheData
 	 * Loads and returns the administrator alert cached data.
 	 * @return AdministratorAlertCache The cached data
 	 */
-	public static function load(): AdministratorAlertCache
+	public static function load(): self
 	{
 		return CacheManager::load(self::class, 'kernel', 'administrator-alert');
 	}
