@@ -10,30 +10,30 @@
 
 class QaptchaItem
 {
-	private $label;
-	private $answers;
+	private string $label;
+	private array $answers;
 
-	public function set_label($value)
+	public function set_label(string $value): void
 	{
 		$this->label = $value;
 	}
 
-	public function get_label()
+	public function get_label(): string
 	{
 		return $this->label;
 	}
 
-	public function set_answers(Array $array)
+	public function set_answers(array $array): void
 	{
 		$this->answers = $array;
 	}
 
-	public function get_answers()
+	public function get_answers(): array
 	{
 		return $this->answers;
 	}
 
-	public function get_formated_answers()
+	public function get_formated_answers(): array
 	{
 		$answers = [];
 
@@ -46,7 +46,7 @@ class QaptchaItem
 		return $answers;
 	}
 
-	public function get_properties()
+	public function get_properties(): array
 	{
 		return [
 			'label' => $this->label,
@@ -54,7 +54,7 @@ class QaptchaItem
 		];
 	}
 
-	public function set_properties(array $properties)
+	public function set_properties(array $properties): void
 	{
 		$this->label = $properties['label'];
 		$this->answers = explode(';', $properties['answers']);

@@ -13,12 +13,12 @@ class QaptchaFormFieldQuestions extends AbstractFormField
 {
 	private $max_input = 100;
 
-	public function __construct($id, $label, array $value = [], array $field_options = [], array $constraints = [])
+	public function __construct(string $id, string $label, array $value = [], array $field_options = [], array $constraints = [])
 	{
 		parent::__construct($id, $label, $value, $field_options, $constraints);
 	}
 
-	function display()
+	function display(): FileTemplate
 	{
 		$template = $this->get_template_to_use();
 
@@ -54,7 +54,7 @@ class QaptchaFormFieldQuestions extends AbstractFormField
 		return $template;
 	}
 
-	public function retrieve_value()
+	public function retrieve_value(): void
 	{
 		$request = AppContext::get_request();
 		$values = [];
@@ -78,7 +78,7 @@ class QaptchaFormFieldQuestions extends AbstractFormField
 		$this->set_value($values);
 	}
 
-	protected function compute_options(array &$field_options)
+	protected function compute_options(array &$field_options): void
 	{
 		foreach($field_options as $attribute => $value)
 		{
@@ -94,7 +94,7 @@ class QaptchaFormFieldQuestions extends AbstractFormField
 		parent::compute_options($field_options);
 	}
 
-	protected function get_default_template()
+	protected function get_default_template(): FileTemplate
 	{
 		return new FileTemplate('framework/builder/form/FormField.tpl');
 	}

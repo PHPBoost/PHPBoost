@@ -14,19 +14,19 @@ class QaptchaExtensionPointProvider extends ExtensionPointProvider
 		parent::__construct('qaptcha');
 	}
 
-	public function captcha()
+	public function captcha(): Qaptcha
 	{
 		return new Qaptcha();
 	}
 
-	public function css_files()
+	public function css_files(): ModuleCssFiles
 	{
 		$module_css_files = new ModuleCssFiles();
 		$module_css_files->adding_running_module_displayed_file('qaptcha.css');
 		return $module_css_files;
 	}
 
-	public function url_mappings()
+	public function url_mappings(): UrlMappings
 	{
 		return new UrlMappings([new DispatcherUrlMapping('/qaptcha/index.php')]);
 	}

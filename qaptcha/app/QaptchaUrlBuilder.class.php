@@ -9,9 +9,9 @@
 
 class QaptchaUrlBuilder
 {
-	private static $dispatcher = '/qaptcha';
+	private static string $dispatcher = '/qaptcha';
 
-	public static function configuration()
+	public static function configuration(): Url
 	{
 		return DispatchManager::get_url(self::$dispatcher, '/admin/config/');
 	}

@@ -13,22 +13,22 @@ class QaptchaConfig extends AbstractConfigData
 {
 	const ITEMS = 'items';
 
-	public function get_items()
+	public function get_items(): array
 	{
 		return $this->get_property(self::ITEMS);
 	}
 
-	public function set_items(Array $array)
+	public function set_items(array $array): void
 	{
 		$this->set_property(self::ITEMS, $array);
 	}
 
-	public function count_items()
+	public function count_items(): int
 	{
 		return count($this->get_items());
 	}
 
-	private function init_items_array()
+	private function init_items_array(): array
 	{
 		$items = [];
 
@@ -49,9 +49,6 @@ class QaptchaConfig extends AbstractConfigData
 		return $items;
 	}
 
-	/**
-	 * {@inheritdoc}
-	 */
 	public function get_default_values(): array
 	{
 		return [
@@ -63,7 +60,7 @@ class QaptchaConfig extends AbstractConfigData
 	 * Returns the configuration.
 	 * @return QaptchaConfig
 	 */
-	public static function load()
+	public static function load(): self
 	{
 		return ConfigManager::load(self::class, 'qaptcha', 'config');
 	}
@@ -71,7 +68,7 @@ class QaptchaConfig extends AbstractConfigData
 	/**
 	 * Saves the configuration in the database.
 	 */
-	public static function save()
+	public static function save(): void
 	{
 		ConfigManager::save('qaptcha', self::load(), 'config');
 	}

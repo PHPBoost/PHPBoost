@@ -9,10 +9,10 @@
 
 class QaptchaSetup extends DefaultModuleSetup
 {
-	public function uninstall()
+	public function uninstall(): void
 	{
 		ConfigManager::delete('question-captcha', 'config');
-		return AppContext::get_captcha_service()->uninstall_captcha('Qaptcha');
+		AppContext::get_captcha_service()->uninstall_captcha('Qaptcha');
 	}
 }
 ?>

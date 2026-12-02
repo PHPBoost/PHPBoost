@@ -73,7 +73,7 @@ class Qaptcha extends Captcha
 		$tpl = new FileTemplate('qaptcha/qaptcha.tpl');
 		$tpl->put_all([
 			'ITEM_ID' => $item_id,
-			'LABEL' => $item->get_label(),
+			'LABEL'   => $item->get_label(),
 			'HTML_ID' => $this->get_html_id()
 		]);
 
