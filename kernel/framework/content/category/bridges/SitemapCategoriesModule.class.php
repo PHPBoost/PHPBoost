@@ -5,7 +5,7 @@
  * @copyright   &copy; 2005-2026 PHPBoost
  * @license     https://www.gnu.org/licenses/gpl-3.0.html GNU/GPL-3.0
  * @author      Kevin MASSY <reidlos@phpboost.com>
- * @version     PHPBoost 6.1 - last update: 2026 11 05
+ * @version     PHPBoost 6.1 - last update: 2026 12 03
  * @since       PHPBoost 4.0 - 2013 02 19
  * @author      Arnaud GENET <elenwii@phpboost.com>
  * @author      Sebastien LARTIGUE <babsolune@phpboost.com>
@@ -20,12 +20,12 @@ abstract class SitemapCategoriesModule implements SitemapExtensionPoint
 		$this->categories_manager = $categories_manager;
 	}
 
-	public function get_public_sitemap(): mixed
+	public function get_public_sitemap(): ModuleMap
 	{
 		return $this->get_module_map(Sitemap::AUTH_PUBLIC);
 	}
 
-	public function get_user_sitemap(): mixed
+	public function get_user_sitemap(): ModuleMap
 	{
 		return $this->get_module_map(Sitemap::AUTH_USER);
 	}
