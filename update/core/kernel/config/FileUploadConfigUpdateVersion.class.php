@@ -28,7 +28,9 @@ class FileUploadConfigUpdateVersion extends ConfigUpdateVersion
                 $authorized_extensions = array_diff($old_config->get_property('authorized_extensions'), ['flv']);
 
                 if (!in_array('webp', $authorized_extensions))
+                {
                     $authorized_extensions[] = 'webp';
+                }
 
                 $config->set_authorized_extensions($authorized_extensions);
                 FileUploadConfig::save();

@@ -156,12 +156,14 @@ class UpdateServices
 
     private function write_connection_config_file(array $db_connection_data, mixed $tables_prefix): void
     {
-        $db_config_content = '<?php' . "\n" .
-        '$db_connection_data = ' . var_export($db_connection_data, true) . ";\n\n" .
+        $db_config_content =
+            '<?php' . "\n" .
+            '$db_connection_data = ' . var_export($db_connection_data, true) . ";\n\n" .
             'defined(\'PREFIX\') or define(\'PREFIX\' , \'' . $tables_prefix . '\');' . "\n" .
             'defined(\'PHPBOOST_INSTALLED\') or define(\'PHPBOOST_INSTALLED\', true);' . "\n" .
             'require_once PATH_TO_ROOT . \'/kernel/db/tables.php\';' . "\n" .
-            '?>';
+            '?>'
+        ;
 
         $db_config_file = new File(PATH_TO_ROOT . '/kernel/db/config.php');
         $db_config_file->write($db_config_content);

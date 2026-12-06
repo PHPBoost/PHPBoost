@@ -24,9 +24,7 @@ class CurrentUser extends User
             Environment::init();
         }
 
-
         $session = AppContext::get_session();
-
 
         return new self($session);
     }
@@ -42,7 +40,6 @@ class CurrentUser extends User
         $this->level = ($this->level == User::ROBOT_LEVEL ? User::VISITOR_LEVEL : $this->level);
         $this->is_admin = ($this->level == 2);
 
-
         $this->display_name = $session->get_cached_data('display_name', SessionData::DEFAULT_VISITOR_DISPLAY_NAME);
         $this->email = $session->get_cached_data('email', null);
         $this->show_email = $session->get_cached_data('show_email', false);
@@ -53,13 +50,11 @@ class CurrentUser extends User
         $this->delay_banned = $session->get_cached_data('delay_banned', 0);
         $this->delay_readonly = $session->get_cached_data('delay_readonly', 0);
 
-
         $user_accounts_config = UserAccountsConfig::load();
         $this->locale = $session->get_cached_data('locale', $user_accounts_config->get_default_lang());
         $this->theme = $session->get_cached_data('theme', $user_accounts_config->get_default_theme());
         $this->timezone = $session->get_cached_data('timezone', GeneralConfig::load()->get_site_timezone());
         $this->editor = $session->get_cached_data('editor', ContentFormattingConfig::load()->get_default_editor());
-
 
         $this->build_groups($session);
     }
@@ -72,7 +67,6 @@ class CurrentUser extends User
         {
             $this->groups_auth[$idgroup] = $array_info['auth'];
         }
-
 
         $groups = explode('|', $session->get_cached_data('user_groups', ''));
         array_unshift($groups, 'r' . $this->level);
@@ -94,13 +88,11 @@ class CurrentUser extends User
             return true;
         }
 
-
         // If the authorization array is invalid, return false for security reasons
         if (!is_array($array_auth_groups))
         {
             return false;
         }
-
 
         // Finally, check whether the user's rank, group, or ID grants authorization for the requested bit
         return (bool)($this->sum_auth_groups($array_auth_groups) & (int)$authorization_bit);
@@ -113,7 +105,6 @@ class CurrentUser extends User
         {
             return false;
         }
-
 
         // Retrieves the permissions of all groups the member belongs to.
         $array_user_auth_groups = $this->array_group_intersect($this->groups_auth);
@@ -129,7 +120,6 @@ class CurrentUser extends User
                 $max_auth = max($max_auth, $group_auth[$key_auth]);
             }
         }
-
 
         return $max_auth;
     }
@@ -193,7 +183,6 @@ class CurrentUser extends User
         {
             $max_auth |= (int)$group_auth;
         }
-
 
         return $max_auth;
     }

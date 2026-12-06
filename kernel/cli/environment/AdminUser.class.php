@@ -21,9 +21,9 @@ class AdminUser extends CurrentUser
 		parent::__construct(new AdminSessionData());
 	}
 
-	protected function build_groups(SessionData $session): array
+	protected function build_groups(SessionData $session): void
 	{
-		return ['r2'];
+		$this->set_groups(['r2']);
 	}
 }
 

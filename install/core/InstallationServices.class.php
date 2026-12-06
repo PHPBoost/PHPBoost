@@ -76,10 +76,12 @@ class InstallationServices
             {
                 $lang_config = parse_ini_file(PATH_TO_ROOT . '/lang/' . $lang . '/config.ini');
                 if (($lang == 'english' && $browser_lang == 'en') || (isset($lang_config['identifier']) && $lang_config['identifier'] == $browser_lang))
+                {
                     $distribution_config['default_lang'] = $lang;
+                }
             }
         }
-        else if (!in_array($distribution_config['default_lang'], $langs))
+        elseif (!in_array($distribution_config['default_lang'], $langs))
         {
             $distribution_config['default_lang'] = $langs[0];
         }

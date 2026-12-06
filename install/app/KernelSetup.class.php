@@ -3,7 +3,7 @@
  * @copyright   &copy; 2005-2026 PHPBoost
  * @license     https://www.gnu.org/licenses/gpl-3.0.html GNU/GPL-3.0
  * @author      Kevin MASSY <reidlos@phpboost.com>
- * @version     PHPBoost 6.1 - last update: 2026 10 20
+ * @version     PHPBoost 6.1 - last update: 2026 12 06
  * @since       PHPBoost 3.0 - 2010 05 29
  * @author      Julien BRISWALTER <j1.seth@phpboost.com>
  * @author      Sebastien LARTIGUE <babsolune@phpboost.com>
@@ -13,60 +13,60 @@ class KernelSetup
 {
 	private static DBMSUtils $db_utils;
 	private static DBQuerier $db_querier;
-	private static mixed $comments_table;
-	private static mixed $comments_topic_table;
-	private static mixed $note_table;
-	private static mixed $average_notes_table;
-	private static mixed $visit_counter_table;
-	private static mixed $configs_table;
-	private static mixed $events_table;
-	private static mixed $errors_404_table;
-	private static mixed $group_table;
-	private static mixed $keywords_table;
-	private static mixed $keywords_relations_table;
-	private static mixed $member_table;
-	private static mixed $member_extended_fields_table;
-	private static mixed $member_extended_fields_list;
-	private static mixed $menus_table;
-	private static mixed $pm_msg_table;
-	private static mixed $pm_topic_table;
-	private static mixed $sessions_table;
-	private static mixed $internal_authentication_table;
-	private static mixed $internal_authentication_failures_table;
-	private static mixed $authentication_method_table;
-	private static mixed $smileys_table;
-	private static mixed $upload_table;
-	private static mixed $upload_cat_table;
+	private static string $comments_table;
+	private static string $comments_topic_table;
+	private static string $note_table;
+	private static string $average_notes_table;
+	private static string $visit_counter_table;
+	private static string $configs_table;
+	private static string $events_table;
+	private static string $errors_404_table;
+	private static string $group_table;
+	private static string $keywords_table;
+	private static string $keywords_relations_table;
+	private static string $member_table;
+	private static string $member_extended_fields_table;
+	private static string $member_extended_fields_list;
+	private static string $menus_table;
+	private static string $pm_msg_table;
+	private static string $pm_topic_table;
+	private static string $sessions_table;
+	private static string $internal_authentication_table;
+	private static string $internal_authentication_failures_table;
+	private static string $authentication_method_table;
+	private static string $smileys_table;
+	private static string $upload_table;
+	private static string $upload_cat_table;
 
 	public static function __static(): void
 	{
-		self::$db_utils = PersistenceContext::get_dbms_utils();
+		self::$db_utils   = PersistenceContext::get_dbms_utils();
 		self::$db_querier = PersistenceContext::get_querier();
 
-		self::$comments_table = PREFIX . 'comments';
-		self::$comments_topic_table = PREFIX . 'comments_topic';
-		self::$note_table = PREFIX . 'note';
-		self::$average_notes_table = PREFIX . 'average_notes';
-		self::$visit_counter_table = PREFIX . 'visit_counter';
-		self::$configs_table = PREFIX . 'configs';
-		self::$events_table = PREFIX . 'events';
-		self::$errors_404_table = PREFIX . 'errors_404';
-		self::$group_table = PREFIX . 'group';
-		self::$keywords_table = PREFIX . 'keywords';
-		self::$keywords_relations_table = PREFIX . 'keywords_relations';
-		self::$member_table = PREFIX . 'member';
-		self::$member_extended_fields_table = PREFIX . 'member_extended_fields';
-		self::$member_extended_fields_list = PREFIX . 'member_extended_fields_list';
-		self::$menus_table = PREFIX . 'menus';
-		self::$pm_msg_table = PREFIX . 'pm_msg';
-		self::$pm_topic_table = PREFIX . 'pm_topic';
-		self::$sessions_table = PREFIX . 'sessions';
-		self::$internal_authentication_table = PREFIX . 'internal_authentication';
+		self::$comments_table                         = PREFIX . 'comments';
+		self::$comments_topic_table                   = PREFIX . 'comments_topic';
+		self::$note_table                             = PREFIX . 'note';
+		self::$average_notes_table                    = PREFIX . 'average_notes';
+		self::$visit_counter_table                    = PREFIX . 'visit_counter';
+		self::$configs_table                          = PREFIX . 'configs';
+		self::$events_table                           = PREFIX . 'events';
+		self::$errors_404_table                       = PREFIX . 'errors_404';
+		self::$group_table                            = PREFIX . 'group';
+		self::$keywords_table                         = PREFIX . 'keywords';
+		self::$keywords_relations_table               = PREFIX . 'keywords_relations';
+		self::$member_table                           = PREFIX . 'member';
+		self::$member_extended_fields_table           = PREFIX . 'member_extended_fields';
+		self::$member_extended_fields_list            = PREFIX . 'member_extended_fields_list';
+		self::$menus_table                            = PREFIX . 'menus';
+		self::$pm_msg_table                           = PREFIX . 'pm_msg';
+		self::$pm_topic_table                         = PREFIX . 'pm_topic';
+		self::$sessions_table                         = PREFIX . 'sessions';
+		self::$internal_authentication_table          = PREFIX . 'internal_authentication';
 		self::$internal_authentication_failures_table = PREFIX . 'internal_authentication_failures';
-		self::$authentication_method_table = PREFIX . 'authentication_method';
-		self::$smileys_table = PREFIX . 'smileys';
-		self::$upload_table = PREFIX . 'upload';
-		self::$upload_cat_table = PREFIX . 'upload_cat';
+		self::$authentication_method_table            = PREFIX . 'authentication_method';
+		self::$smileys_table                          = PREFIX . 'smileys';
+		self::$upload_table                           = PREFIX . 'upload';
+		self::$upload_cat_table                       = PREFIX . 'upload_cat';
 	}
 
 	public function install(): void

@@ -34,7 +34,9 @@ class MaintenanceConfigUpdateVersion extends ConfigUpdateVersion
             $maintenance_config->set_property('unlimited', true);
 
             if ($old_config->has_property('message'))
+            {
                 $maintenance_config->set_property('message', $old_config->get_property('message'));
+            }
 
             $this->save_new_config('kernel-maintenance', $maintenance_config);
 
