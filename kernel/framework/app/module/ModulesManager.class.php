@@ -6,7 +6,7 @@
  * @copyright   &copy; 2005-2026 PHPBoost
  * @license     https://www.gnu.org/licenses/gpl-3.0.html GNU/GPL-3.0
  * @author      Benoit SAUTEL <ben.popeye@phpboost.com>
- * @version     PHPBoost 6.1 - last update: 2026 11 23
+ * @version     PHPBoost 6.1 - last update: 2026 12 06
  * @since       PHPBoost 2.0 - 2008 10 12
  * @author      Kevin MASSY <reidlos@phpboost.com>
  * @author      Julien BRISWALTER <j1.seth@phpboost.com>
@@ -231,7 +231,7 @@ class ModulesManager
         ModulesConfig::load()->add_module($module);
         ModulesConfig::save();
 
-        // TODO Force initialization ExtensionProviderService for PHPBoost installation
+        self::update_class_list();
         AppContext::init_extension_provider_service();
 
         MenuService::add_mini_module($module_identifier, $generate_cache);
