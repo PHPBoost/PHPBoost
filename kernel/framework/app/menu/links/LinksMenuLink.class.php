@@ -6,7 +6,7 @@
  * @copyright   &copy; 2005-2026 PHPBoost
  * @license     https://www.gnu.org/licenses/gpl-3.0.html GNU/GPL-3.0
  * @author      Regis VIARRE <crowkait@phpboost.com>
- * @version     PHPBoost 6.1 - last update: 2026 11 22
+ * @version     PHPBoost 6.1 - last update: 2026 12 06
  * @since       PHPBoost 2.0 - 2008 07 08
  * @author      Loic ROUCHON <horn@phpboost.com>
  * @author      Julien BRISWALTER <j1.seth@phpboost.com>
@@ -21,7 +21,7 @@ class LinksMenuLink extends LinksMenuElement
 	/**
 	* Constructor
 	* @param string $title Menu title
-	* @param string $url Destination url
+	* @param Url|string $url Destination url
 	* @param string $image Menu's image url relative to the website root or absolute
 	* @param string $icon Menu's icon class
 	* @param bool $target If true, opens the link in a new window
@@ -29,6 +29,11 @@ class LinksMenuLink extends LinksMenuElement
 	*/
 	public function __construct(string $title, Url|string $url, bool $target, string $image = '', string $icon = '')
 	{
+		if ($url instanceof Url)
+		{
+			$url = $url->relative();
+		}
+
 		parent::__construct($title, $url, $target, $image, $icon);
 	}
 
