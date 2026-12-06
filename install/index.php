@@ -11,7 +11,7 @@
 */
 
 define('PATH_TO_ROOT', '..');
-require_once PATH_TO_ROOT . '/install/app/InstallEnvironment.class.php';
+require_once PATH_TO_ROOT . '/install/core/InstallEnvironment.class.php';
 InstallEnvironment::load_imports();
 
 if (version_compare(phpversion(), ServerConfiguration::MIN_PHP_VERSION, '<') == -1)

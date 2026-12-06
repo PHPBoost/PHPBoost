@@ -10,7 +10,7 @@
  * @author      Sebastien LARTIGUE <babsolune@phpboost.com>
 */
 
-class InstallServerConfigCtrl extends InstallController
+class InstallServerConfig extends InstallController
 {
 
 	private Template $view;
