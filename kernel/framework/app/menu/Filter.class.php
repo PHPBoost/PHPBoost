@@ -6,7 +6,7 @@
  * @copyright   &copy; 2005-2026 PHPBoost
  * @license     https://www.gnu.org/licenses/gpl-3.0.html GNU/GPL-3.0
  * @author      Regis VIARRE <crowkait@phpboost.com>
- * @version     PHPBoost 6.1 - last update: 2026 11 22
+ * @version     PHPBoost 6.1 - last update: 2026 12 06
  * @since       PHPBoost 3.0 - 2011 03 06
  * @author      Arnaud GENET <elenwii@phpboost.com>
  * @author      Sebastien LARTIGUE <babsolune@phpboost.com>
@@ -14,7 +14,7 @@
 
 abstract class Filter
 {
-	protected string $pattern;
+	protected ?string $pattern;
 
 	/**
 	 * Build a filter based on the given pattern
@@ -42,7 +42,7 @@ abstract class Filter
 
 	function get_pattern(): string
 	{
-		return $this->pattern;
+		return $this->pattern ?? '';
 	}
 
 	function set_pattern(string $pattern): void
