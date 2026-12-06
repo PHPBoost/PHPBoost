@@ -3,7 +3,7 @@
  * @copyright   &copy; 2005-2026 PHPBoost
  * @license     https://www.gnu.org/licenses/gpl-3.0.html GNU/GPL-3.0
  * @author      Kevin MASSY <reidlos@phpboost.com>
- * @version     PHPBoost 6.1 - last update: 2026 05 19
+ * @version     PHPBoost 6.1 - last update: 2026 12 06
  * @since       PHPBoost 3.0 - 2012 03 11
  * @author      Julien BRISWALTER <j1.seth@phpboost.com>
  * @author      Arnaud GENET <elenwii@phpboost.com>
@@ -12,7 +12,7 @@
 
 class UpdateWelcome extends UpdateController
 {
-    public function execute(HTTPRequestCustom $request)
+    public function execute(HTTPRequestCustom $request): UpdateCarrier
     {
         parent::load_lang($request);
         $view = new FileTemplate('update/UpdateWelcome.tpl');
