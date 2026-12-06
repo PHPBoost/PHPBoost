@@ -282,6 +282,10 @@ function LoginExistValidator(field_id, message, user_id)
 	if (field)
 	{
 		var value = field.getValue();
+		if (!value)
+		{
+			return '';
+		}
 		var error = '';
 
 		jQuery.ajax({
