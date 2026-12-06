@@ -3,7 +3,7 @@
  * @copyright   &copy; 2005-2026 PHPBoost
  * @license     https://www.gnu.org/licenses/gpl-3.0.html GNU/GPL-3.0
  * @author      Loic ROUCHON <horn@phpboost.com>
- * @version     PHPBoost 6.1 - last update: 2026 10 20
+ * @version     PHPBoost 6.1 - last update: 2026 12 06
  * @since       PHPBoost 3.0 - 2010 10 03
  * @author      Julien BRISWALTER <j1.seth@phpboost.com>
  * @author      mipel <mipel@phpboost.com>
@@ -554,7 +554,7 @@ class InstallWebsiteConfig extends InstallController
     }
 
     /** Form handling  */
-    private function handle_form(HTTPRequestCustom $request): string|false
+    private function handle_form(HTTPRequestCustom $request): void
     {
         $mandatory_module  = $this->get_mandatory_module();
         $distribution      = $this->get_distribution_type();
@@ -571,7 +571,8 @@ class InstallWebsiteConfig extends InstallController
 
         // Other optional remote modules
         $skip = [$mandatory_module, 'connect'];
-        foreach ($this->remote_modules as $module_id => $module_info) {
+        foreach ($this->remote_modules as $module_id => $module_info)
+        {
             if (in_array($module_id, $skip, true))
             {
                 continue;
