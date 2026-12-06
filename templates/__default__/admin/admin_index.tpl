@@ -4,7 +4,7 @@
 	</a>
 	<ul>
 		<li>
-			<a href="{PATH_TO_ROOT}/admin/admin_alerts.php" class="quick-link">{@admin.alerts}</a>
+			<a href="{PATH_TO_ROOT}/admin/administration/admin_alerts.php" class="quick-link">{@admin.alerts}</a>
 		</li>
 		<li>
 			<a href="${relative_url(AdminMembersUrlBuilder::management())}" class="quick-link">{@user.members}</a>
@@ -22,7 +22,7 @@
 			<a href="${relative_url(AdminLangsUrlBuilder::list_installed_langs())}" class="quick-link">{@addon.langs}</a>
 		</li>
 		<li>
-			<a href="{PATH_TO_ROOT}/admin/updates/updates.php" class="quick-link">{@admin.updates}</a>
+			<a href="{PATH_TO_ROOT}/admin/administration/updates/updates.php" class="quick-link">{@admin.updates}</a>
 		</li>
 	</ul>
 </nav>
@@ -82,7 +82,7 @@
 					<div class="cell-list">
 						<ul>
 							<li><a href="${relative_url(AdminThemeUrlBuilder::add_theme())}">{@addon.themes.add}</a></li>
-							<li><a href="{PATH_TO_ROOT}/admin/menus">{@menu.menus.management}</a></li>
+							<li><a href="{PATH_TO_ROOT}/admin/content/menus">{@menu.menus.management}</a></li>
 							# IF C_MODULE_CUSTOMIZATION #
 								<li><a href="{U_EDIT_CSS_FILES}">{@admin.customize.theme}</a></li>
 							# ENDIF #
