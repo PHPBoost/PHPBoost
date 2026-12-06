@@ -6,7 +6,7 @@
  * @copyright   &copy; 2005-2026 PHPBoost
  * @license     https://www.gnu.org/licenses/gpl-3.0.html GNU/GPL-3.0
  * @author      Loic ROUCHON <horn@phpboost.com>
- * @version     PHPBoost 6.1 - last update: 2026 11 22
+ * @version     PHPBoost 6.1 - last update: 2026 12 06
  * @since       PHPBoost 2.0 - 2008 11 15
  * @author      Julien BRISWALTER <j1.seth@phpboost.com>
  * @author      Sebastien LARTIGUE <babsolune@phpboost.com>
@@ -139,6 +139,11 @@ abstract class Menu
 			if ($property === 'target' && $value === null && $this instanceof LinksMenuElement)
 			{
 				$value = false;
+			}
+
+			if ($this instanceof LinksMenuElement && in_array($property, ['url', 'image'], true) && $value instanceof Url)
+			{
+				$value = $value->relative();
 			}
 
 			if (property_exists($this, $property))

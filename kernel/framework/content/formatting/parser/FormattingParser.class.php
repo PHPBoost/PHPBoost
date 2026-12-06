@@ -5,7 +5,7 @@
  * @copyright   &copy; 2005-2026 PHPBoost
  * @license     https://www.gnu.org/licenses/gpl-3.0.html GNU/GPL-3.0
  * @author      Benoit SAUTEL <ben.popeye@phpboost.com>
- * @version     PHPBoost 6.1 - last update: 2026 11 09
+ * @version     PHPBoost 6.1 - last update: 2026 12 06
  * @since       PHPBoost 3.0 - 2009 12 20
  * @author      Sebastien LARTIGUE <babsolune@phpboost.com>
 */
@@ -15,7 +15,7 @@ interface FormattingParser
     /**
      * Parses the content of the parser.
      */
-    function parse(): void;
+    function parse();
 
     /**
      * Returns the content of the parser. If you called a method which parses the content, this content will be parsed.
