@@ -7,7 +7,7 @@
  * @copyright   &copy; 2005-2026 PHPBoost
  * @license     https://www.gnu.org/licenses/gpl-3.0.html GNU/GPL-3.0
  * @author      Loic ROUCHON <horn@phpboost.com>
- * @version     PHPBoost 6.1 - last update: 2026 11 22
+ * @version     PHPBoost 6.1 - last update: 2026 12 07
  * @since       PHPBoost 2.0 - 2008 11 13
  * @author      Julien BRISWALTER <j1.seth@phpboost.com>
  * @author      Arnaud GENET <elenwii@phpboost.com>
@@ -152,8 +152,18 @@ class MenuService
 	 */
 	public static function enable(Menu $menu): void
 	{
+		$block = $menu->get_block();
+		if ($menu instanceof ModuleMiniMenu && $block == Menu::BLOCK_POSITION__NOT_ENABLED)
+		{
+			$block = $menu->get_default_block();
+			if ($block == Menu::BLOCK_POSITION__NOT_ENABLED)
+			{
+				$block = Menu::BLOCK_POSITION__LEFT;
+			}
+		}
+
 		// Commputes the new Menu position and save it
-		self::move($menu, $menu->get_block());
+		self::move($menu, $block);
 	}
 
 	/**
@@ -594,10 +604,10 @@ class MenuService
 	 *
 	 * @param int $class
 	 * @param int $block
-	 * @param boolean $enabled
+	 * @param int|bool $enabled
 	 * @return SQLFragment
 	 */
-	private static function build_menu_list_query_conditions(string $class, int $block, bool $enabled): mixed
+	private static function build_menu_list_query_conditions(string $class, int $block, int|bool $enabled): mixed
 	{
 		$conditions = [];
 		$parameters = [];
