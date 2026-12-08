@@ -448,7 +448,7 @@ class BbcodeParser extends ContentFormattingParser
 	}
 
 	/**
-	 * @descSerializes a split content according to the list tag
+	 * Serializes a split content according to the list tag
 	 * Generates the HTML code
 	 * @param array $content Content split according to the list tag
 	 */
