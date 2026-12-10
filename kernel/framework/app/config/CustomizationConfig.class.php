@@ -41,7 +41,7 @@ class CustomizationConfig extends AbstractConfigData
 		return null;
 	}
 
-	public function set_header_logo_path_all_themes(string $path): void
+	public function set_header_logo_path_all_themes(?string $path): void
 	{
 		$this->set_property(self::HEADER_LOGO_PATH_ALL_THEMES, $path);
 	}
@@ -51,7 +51,7 @@ class CustomizationConfig extends AbstractConfigData
 		$this->set_property(self::HEADER_LOGO_PATH_ALL_THEMES, null);
 	}
 
-	public function get_header_logo_path_all_themes(): string
+	public function get_header_logo_path_all_themes(): ?string
 	{
 		return $this->get_property(self::HEADER_LOGO_PATH_ALL_THEMES);
 	}

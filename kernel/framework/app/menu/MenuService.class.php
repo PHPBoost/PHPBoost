@@ -322,8 +322,8 @@ class MenuService
 	## Mini Modules ##
 	/**
 	* Add the module named $module mini modules
-	* @param string $module the module name
-	* @return bool true if the module has been installed, else, false
+	* @param string $module_id the module name
+	* @param bool $generate_cache true if the module has been installed, else, false
 	*/
 	public static function add_mini_module(string $module_id, bool $generate_cache = true): void
 	{
@@ -602,7 +602,7 @@ class MenuService
 
 	/**
 	 *
-	 * @param int $class
+	 * @param string $class
 	 * @param int $block
 	 * @param int|bool $enabled
 	 * @return SQLFragment

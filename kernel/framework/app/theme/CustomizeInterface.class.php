@@ -14,12 +14,12 @@ class CustomizeInterface
 {
 	private string $header_logo_path = '';
 
-	public function set_header_logo_path(string $header_logo_path): void
+	public function set_header_logo_path(?string $header_logo_path): void
 	{
 		$this->header_logo_path = $header_logo_path;
 	}
 
-	public function get_header_logo_path(): string
+	public function get_header_logo_path(): ?string
 	{
 		return $this->header_logo_path;
 	}
