@@ -394,7 +394,7 @@ class Uploads
     // Retrieving the total storage space used by a member.
     public static function Member_memory_used(int $user_id): int
     {
-        return self::$db_querier->get_column_value(DB_TABLE_UPLOAD, 'SUM(size)', 'WHERE user_id = :user_id', ['user_id' => $user_id]);
+        return (int)self::$db_querier->get_column_value(DB_TABLE_UPLOAD, 'COALESCE(SUM(size), 0)', 'WHERE user_id = :user_id', ['user_id' => $user_id]);
     }
 
 

@@ -10,7 +10,7 @@
  * @copyright   &copy; 2005-2026 PHPBoost
  * @license     https://www.gnu.org/licenses/gpl-3.0.html GNU/GPL-3.0
  * @author      Regis VIARRE <crowkait@phpboost.com>
- * @version     PHPBoost 6.1 - last update: 2026 10 22
+ * @version     PHPBoost 6.1 - last update: 2026 12 10
  * @since       PHPBoost 2.0 - 2009 04 28
  * @author      Julien BRISWALTER <j1.seth@phpboost.com>
  * @author      mipel <mipel@phpboost.com>
@@ -29,7 +29,9 @@ class FormFieldFilePicker extends AbstractFormField
 	{
 		$constraints[] = new FormFieldConstraintFileMaxSize(isset($field_options['max_file_size']) ? $field_options['max_file_size'] : $this->get_max_file_size());
 		if (isset($field_options['authorized_extensions']))
+        {
 			$constraints[] = new FormFieldConstraintFileExtension($field_options['authorized_extensions']);
+        }
 		parent::__construct($id, $label, null, $field_options, $constraints);
 		$this->set_css_form_field_class('form-field-file');
 	}
@@ -76,17 +78,28 @@ class FormFieldFilePicker extends AbstractFormField
 	protected function get_max_files_size(): int
 	{
 		if ($this->is_multiple() && $this->max_files_size > 0)
+        {
 			return $this->max_files_size;
-		else if ($this->max_file_size > 0)
+        }
+		elseif ($this->max_file_size > 0)
+        {
 			return $this->max_file_size;
+        }
 		else
 		{
 			if (AppContext::get_current_user()->check_level(User::ADMINISTRATOR_LEVEL))
+            {
 				return '-1';
-			else if (AppContext::get_current_user()->is_guest())
+            }
+			elseif (AppContext::get_current_user()->is_guest())
+            {
 				return ServerConfiguration::get_upload_max_filesize();
+            }
 			else
-				return AppContext::get_current_user()->check_max_value(DATA_GROUP_LIMIT, FileUploadConfig::load()->get_maximum_size_upload()) - Uploads::Member_memory_used(AppContext::get_current_user()->get_id());
+			{
+				$group_limit = AppContext::get_current_user()->check_max_value(DATA_GROUP_LIMIT, FileUploadConfig::load()->get_maximum_size_upload());
+				return $group_limit === -1 ? -1 : $group_limit - Uploads::Member_memory_used(AppContext::get_current_user()->get_id());
+			}
 		}
 	}
 

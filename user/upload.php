@@ -3,7 +3,7 @@
  * @copyright   &copy; 2005-2026 PHPBoost
  * @license     https://www.gnu.org/licenses/gpl-3.0.html GNU/GPL-3.0
  * @author      Regis VIARRE <crowkait@phpboost.com>
- * @version     PHPBoost 6.1 - last update: 2026 11 13
+ * @version     PHPBoost 6.1 - last update: 2026 12 10
  * @since       PHPBoost 1.6 - 2007 07 07
  * @author      Julien BRISWALTER <j1.seth@phpboost.com>
  * @author      Arnaud GENET <elenwii@phpboost.com>
@@ -586,7 +586,7 @@ else
     $total_size = 0;
     try
     {
-        $total_size = PersistenceContext::get_querier()->get_column_value(DB_TABLE_UPLOAD, 'SUM(size)', 'WHERE user_id = :id', ['id' => AppContext::get_current_user()->get_id()]);
+        $total_size = PersistenceContext::get_querier()->get_column_value(DB_TABLE_UPLOAD, 'COALESCE(SUM(size), 0)', 'WHERE user_id = :id', ['id' => AppContext::get_current_user()->get_id()]);
     }
     catch (RowNotFoundException $ex) {}
 

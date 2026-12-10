@@ -5,7 +5,7 @@
  * @copyright   &copy; 2005-2026 PHPBoost
  * @license     https://www.gnu.org/licenses/gpl-3.0.html GNU/GPL-3.0
  * @author      Regis VIARRE <crowkait@phpboost.com>
- * @version     PHPBoost 6.1 - last update: 2026 11 17
+ * @version     PHPBoost 6.1 - last update: 2026 12 10
  * @since       PHPBoost 1.6 - 2007 01 27
  * @author      Julien BRISWALTER <j1.seth@phpboost.com>
  * @author      Arnaud GENET <elenwii@phpboost.com>
@@ -79,7 +79,7 @@ class Upload
 
                 if ($this->size > 0)
                 {
-                    if (($total_size/1024) <= ($files_number * $weight_max))
+                    if (($total_size/1024) <= $weight_max)
                     {
                         //Récupération des infos sur le fichier à traiter.
                         $this->generate_file_info($uniq_name);
