@@ -18,7 +18,7 @@
 
 	# IF C_ADVANCED_AUTH #
 		<div id="advanced_authb{SELECT_ID}" class="advanced-auth advanced-auth-select"# IF NOT C_ADVANCED_AUTH_OPEN # style="display: none;"# ENDIF #>
-			<div id="advanced_auth{SELECT_ID}" class="advanced-auth advanced-auth-input"# IF NOT C_ADVANCED_AUTH_OPEN # style="display: none;"# ENDIF #>
+			<div id="advanced_auth{SELECT_ID}" class="advanced-auth advanced-auth-input">
 				<div class="grouped-inputs">
 					<input class="grouped-element" type="text" size="14" value="" id="login{SELECT_ID}" name="login{SELECT_ID}" placeholder="{@user.add.member}">
 					<label for="login{SELECT_ID}" class="sr-only">{@user.add.member}</label>
@@ -106,14 +106,13 @@
 	}
 
 	function open_advanced_auth(id) {
-		jQuery('#advanced_auth' + id).fadeToggle(300, function(){
-			if (jQuery('#advanced_auth_plus' + id).hasClass('fa-plus-square')){
-				jQuery('#advanced_auth_plus' + id)[0].className = 'fa fa-minus-square';
-			}
-			else{
-				jQuery('#advanced_auth_plus' + id)[0].className = 'fa fa-plus-square';
-			}
-		});
-		jQuery('#advanced_authb' + id).fadeToggle();
+		var advanced_auth = jQuery('#advanced_authb' + id);
+		var should_open = !advanced_auth.is(':visible');
+		var animation = should_open ? 'fadeIn' : 'fadeOut';
+
+		advanced_auth.stop(true, true)[animation](300);
+		jQuery('#advanced_auth_plus' + id)
+			.toggleClass('fa-plus-square', !should_open)
+			.toggleClass('fa-minus-square', should_open);
 	}
 </script>
