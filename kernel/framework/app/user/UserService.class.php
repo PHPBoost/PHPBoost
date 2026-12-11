@@ -6,7 +6,7 @@
  * @copyright   &copy; 2005-2026 PHPBoost
  * @license     https://www.gnu.org/licenses/gpl-3.0.html GNU/GPL-3.0
  * @author      Kevin MASSY <reidlos@phpboost.com>
- * @version     PHPBoost 6.1 - last update: 2026 11 28
+ * @version     PHPBoost 6.1 - last update: 2026 12 11
  * @since       PHPBoost 3.0 - 2012 03 31
  * @author      Julien BRISWALTER <j1.seth@phpboost.com>
  * @author      Sebastien LARTIGUE <babsolune@phpboost.com>
@@ -27,7 +27,7 @@ class UserService
 	 * @param User $user
 	 * @return int Id of the user if new user, false otherwise
 	 */
-	public static function create(User $user, AuthenticationMethod $auth_method, array $extended_fields = [], array $auth_method_data = []): mixed
+	public static function create(User $user, AuthenticationMethod $auth_method, MemberExtendedFieldsService|array $extended_fields = [], array $auth_method_data = []): mixed
 	{
 		if (!self::user_exists('WHERE display_name = :display_name', ['display_name' => TextHelper::htmlspecialchars($user->get_display_name())]))
 		{
