@@ -27,7 +27,6 @@
     &.new-content .cell-header { border-left-width: 3px; }
 }
 
-
 .cell-header {
 	display: flex;
 	align-items: center;
@@ -68,6 +67,18 @@
 	display: flex;
 	justify-content: center;
 	align-items: flex-start;
+
+    iframe,
+    video {
+        position: absolute;
+        inset: 0;
+    }
+
+    &.cell-landscape,
+    &.cell-square,
+    &.cell-portrait {
+        width: 100%;
+    }
 }
 
 .cell-thumbnail-caption {
@@ -82,12 +93,6 @@
         opacity: 1;
         text-decoration: none;
     }
-}
-
-.cell-thumbnail iframe,
-.cell-thumbnail video {
-	position: absolute;
-	inset: 0;
 }
 
 /* --- Position --- */
@@ -144,9 +149,7 @@
     li:first-child { padding: 0.456em 0.456em 0.228em; }
     li:last-child  { padding: 0.228em 0.456em 0.456em; }
     li:only-child  { padding: 0.456em 0.456em 0.456em; }
-
 }
-
 
 .cell-list .button { width: auto; }
 
@@ -188,11 +191,8 @@
 /* footer */
 .cell-footer {
 	padding: 0.618em;
-	text-align: center;
-}
-
-@media (min-width: 769px) {
-    .cell-footer { text-align: right; }
+    text-align: center;
+    @media (min-width: 769px) { text-align: right; }
 }
 
 /* extra */
