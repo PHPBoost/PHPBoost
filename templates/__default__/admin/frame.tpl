@@ -24,7 +24,7 @@
 	</head>
 	<body>
 		<div id="push-container">
-			# INCLUDE BODY #
+			{BODY}
 		</div>
 
 		<script>

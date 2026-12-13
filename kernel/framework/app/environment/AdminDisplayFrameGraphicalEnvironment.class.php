@@ -5,7 +5,7 @@
  * @copyright   &copy; 2005-2026 PHPBoost
  * @license     https://www.gnu.org/licenses/gpl-3.0.html GNU/GPL-3.0
  * @author      Kevin MASSY <reidlos@phpboost.com>
- * @version     PHPBoost 6.1 - last update: 2026 11 20
+ * @version     PHPBoost 6.1 - last update: 2026 12 13
  * @since       PHPBoost 4.0 - 2014 01 21
  * @author      Julien BRISWALTER <j1.seth@phpboost.com>
  * @author      Arnaud GENET <elenwii@phpboost.com>
@@ -47,7 +47,7 @@ class AdminDisplayFrameGraphicalEnvironment extends AbstractDisplayGraphicalEnvi
 			'MODULES_CSS'  => $this->get_modules_css_files_html_code(),
 			'JS_TOP'       => $js_top_tpl,
 			'JS_BOTTOM'    => $js_bottom_tpl,
-			'BODY'         => new StringTemplate($content)
+			'BODY'         => $content
 		]);
 
 		$view->display();

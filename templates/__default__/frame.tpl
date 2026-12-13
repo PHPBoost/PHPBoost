@@ -51,7 +51,7 @@
 	<body itemscope="itemscope" itemtype="https://schema.org/WebPage">
 		<a href="#global" aria-label="{@common.go.to.content}"></a>
 		<div id="push-container" class="body-wrapper">
-			# INCLUDE BODY #
+			{BODY}
 		</div>
 		# INCLUDE JS_BOTTOM #
 	</body>

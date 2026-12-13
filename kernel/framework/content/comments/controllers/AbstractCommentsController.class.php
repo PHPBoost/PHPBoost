@@ -5,7 +5,7 @@
  * @copyright   &copy; 2005-2026 PHPBoost
  * @license     https://www.gnu.org/licenses/gpl-3.0.html GNU/GPL-3.0
  * @author      Kevin MASSY <reidlos@phpboost.com>
- * @version     PHPBoost 6.1 - last update: 2026 11 06
+ * @version     PHPBoost 6.1 - last update: 2026 12 13
  * @since       PHPBoost 3.0 - 2011 09 23
  * @author      Julien BRISWALTER <j1.seth@phpboost.com>
  * @author      Sebastien LARTIGUE <babsolune@phpboost.com>
@@ -20,10 +20,10 @@ class AbstractCommentsController extends AbstractController
 
 	public function execute(HTTPRequestCustom $request): mixed
 	{
-		$this->module_id = $request->get_poststring('module_id', '');
-		$this->id_in_module = $request->get_poststring('id_in_module', '');
+		$this->module_id        = $request->get_poststring('module_id', '');
+		$this->id_in_module     = $request->get_postint('id_in_module', 0);
 		$this->topic_identifier = $request->get_poststring('topic_identifier', '');
-		$this->provider = CommentsProvidersService::get_provider($this->module_id, $this->topic_identifier);
+		$this->provider         = CommentsProvidersService::get_provider($this->module_id, $this->topic_identifier);
 
 		if (!empty($this->provider))
         {

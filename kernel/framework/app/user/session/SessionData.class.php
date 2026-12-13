@@ -6,7 +6,7 @@
  * @copyright   &copy; 2005-2026 PHPBoost
  * @license     https://www.gnu.org/licenses/gpl-3.0.html GNU/GPL-3.0
  * @author      Loic ROUCHON <horn@phpboost.com>
- * @version     PHPBoost 6.1 - last update: 2026 11 23
+ * @version     PHPBoost 6.1 - last update: 2026 12 13
  * @since       PHPBoost 3.0 - 2010 11 04
  * @author      Kevin MASSY <reidlos@phpboost.com>
  * @author      Julien BRISWALTER <j1.seth@phpboost.com>
@@ -406,12 +406,12 @@ class SessionData
 	public static function from_cookie(string $cookie_content): SessionData
 	{
 		$values = false;
-		if (preg_match('/user_id/', $cookie_content) && preg_match('/session_id/', $cookie_content) && !preg_match('/O:/', $cookie_content))
+		if (preg_match('/user_id/', $cookie_content) && preg_match('/session_id/', $cookie_content))
 		{
-			$values = TextHelper::unserialize($cookie_content);
+			$values = unserialize($cookie_content, ['allowed_classes' => false]);
 		}
 
-		if ($values === false || empty($values[self::$KEY_USER_ID]) || empty($values[self::$KEY_SESSION_ID]))
+		if (!is_array($values) || empty($values[self::$KEY_USER_ID]) || empty($values[self::$KEY_SESSION_ID]))
 		{
 			throw new UnexpectedValueException('invalid session data cookie content: "' . $cookie_content . '"');
 		}

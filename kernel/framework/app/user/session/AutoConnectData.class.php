@@ -6,7 +6,7 @@
  * @copyright   &copy; 2005-2026 PHPBoost
  * @license     https://www.gnu.org/licenses/gpl-3.0.html GNU/GPL-3.0
  * @author      Loic ROUCHON <horn@phpboost.com>
- * @version     PHPBoost 6.1 - last update: 2026 11 23
+ * @version     PHPBoost 6.1 - last update: 2026 12 13
  * @since       PHPBoost 3.0 - 2010 11 05
  * @author      Julien BRISWALTER <j1.seth@phpboost.com>
  * @author      Sebastien LARTIGUE <babsolune@phpboost.com>
@@ -24,12 +24,12 @@ class AutoConnectData
 	public static function get_user_id_from_cookie(string $cookie_content): mixed
 	{
 		$autoconnect = false;
-		if (preg_match('/user_id/', $cookie_content) && preg_match('/key/', $cookie_content) && !preg_match('/O:/', $cookie_content))
+		if (preg_match('/user_id/', $cookie_content) && preg_match('/key/', $cookie_content))
 		{
-			$autoconnect = TextHelper::unserialize($cookie_content);
+			$autoconnect = unserialize($cookie_content, ['allowed_classes' => false]);
 		}
 
-		if ($autoconnect === false || empty($autoconnect['user_id']) || empty($autoconnect['key']))
+		if (!is_array($autoconnect) || empty($autoconnect['user_id']) || empty($autoconnect['key']))
 		{
 			throw new UnexpectedValueException('invalid autoconnect cookie content: "' . $cookie_content . '"');
 		}

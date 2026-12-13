@@ -16,14 +16,17 @@ class AjaxKeywordsAutoCompleteController extends AbstractController
 	public function execute(HTTPRequestCustom $request): JSONResponse
 	{
 		$suggestions = [];
+        $like_value = $request->get_value('value', '');
 
 		try
         {
 			$result = PersistenceContext::get_querier()->select("
                 SELECT name, rewrited_name
                 FROM " . DB_TABLE_KEYWORDS . "
-                WHERE name LIKE '" . $request->get_value('value', '') . "%'
-                "
+                WHERE name LIKE :value '%'
+                ", [
+                    'value' => $like_value
+                ]
             );
 
 			while($row = $result->fetch())

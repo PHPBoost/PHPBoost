@@ -15,14 +15,17 @@ class AjaxUserAutoCompleteController extends AbstractController
 	public function execute(HTTPRequestCustom $request): JSONResponse
 	{
 		$suggestions = [];
+        $like_value = str_replace('*', '%', $request->get_value('value', '')) . "%";
 
 		try
         {
 			$result = PersistenceContext::get_querier()->select("
                 SELECT display_name, level, user_groups
                 FROM " . DB_TABLE_MEMBER . "
-                WHERE display_name LIKE '" . str_replace('*', '%', $request->get_value('value', '')) . "%'
-                "
+                WHERE display_name LIKE :value
+                ", [
+                    'value' => $like_value
+                ]
             );
 
 			while($row = $result->fetch())

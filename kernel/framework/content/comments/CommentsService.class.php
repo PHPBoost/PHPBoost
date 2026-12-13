@@ -6,7 +6,7 @@
  * @copyright   &copy; 2005-2026 PHPBoost
  * @license     https://www.gnu.org/licenses/gpl-3.0.html GNU/GPL-3.0
  * @author      Kevin MASSY <reidlos@phpboost.com>
- * @version     PHPBoost 6.1 - last update: 2026 11 08
+ * @version     PHPBoost 6.1 - last update: 2026 12 13
  * @since       PHPBoost 3.0 - 2011 03 31
  * @author      Julien BRISWALTER <j1.seth@phpboost.com>
  * @author      Arnaud GENET <elenwii@phpboost.com>
@@ -151,8 +151,13 @@ class CommentsService
                 SELECT comments.id
 				FROM " . DB_TABLE_COMMENTS . " comments
 				LEFT JOIN " . DB_TABLE_COMMENTS_TOPIC . " topic ON comments.id_topic = topic.id_topic
-				WHERE topic.module_id = '". $module_id ."' AND topic.id_in_module = '". $id_in_module ."' AND topic.topic_identifier = '". $topic_identifier ."'
-				ORDER BY comments.timestamp " . CommentsConfig::load()->get_order_display_comments()
+				WHERE topic.module_id = :module_id AND topic.id_in_module = :id_in_module AND topic.topic_identifier = :topic_identifier
+				ORDER BY comments.timestamp " . CommentsConfig::load()->get_order_display_comments(),
+				[
+					'module_id' => $module_id,
+					'id_in_module' => $id_in_module,
+					'topic_identifier' => $topic_identifier,
+				]
 			);
 
 			$number_comment = 0;
@@ -280,8 +285,13 @@ class CommentsService
 				LEFT JOIN " . DB_TABLE_COMMENTS_TOPIC . " topic ON comments.id_topic = topic.id_topic
 				LEFT JOIN " . DB_TABLE_MEMBER . " member ON member.user_id = comments.user_id
 				LEFT JOIN " . DB_TABLE_MEMBER_EXTENDED_FIELDS . " ext_field ON ext_field.user_id = comments.user_id
-				WHERE topic.module_id = '". $module_id ."' AND topic.id_in_module = '". $id_in_module ."' AND topic.topic_identifier = '". $topic_identifier ."'
-				ORDER BY comments.timestamp " . CommentsConfig::load()->get_order_display_comments() . " " . $condition
+				WHERE topic.module_id = :module_id AND topic.id_in_module = :id_in_module AND topic.topic_identifier = :topic_identifier
+				ORDER BY comments.timestamp " . CommentsConfig::load()->get_order_display_comments() . " " . $condition,
+				[
+					'module_id' => $module_id,
+					'id_in_module' => $id_in_module,
+					'topic_identifier' => $topic_identifier,
+				]
 			);
 
 			$comments_number = $display_from_comments_number ? $comments_number_to_display : 0;

@@ -13,7 +13,7 @@
  * @copyright   &copy; 2005-2026 PHPBoost
  * @license     https://www.gnu.org/licenses/gpl-3.0.html GNU/GPL-3.0
  * @author      Loic ROUCHON <horn@phpboost.com>
- * @version     PHPBoost 6.1 - last update: 2026 11 02
+ * @version     PHPBoost 6.1 - last update: 2026 12 13
  * @since       PHPBoost 2.0 - 2009 01 14
  * @author      Julien BRISWALTER <j1.seth@phpboost.com>
  * @author      Arnaud GENET <elenwii@phpboost.com>
@@ -200,65 +200,190 @@ class Url
             $url = new Url($url);
         }
 
-        if ($url->absolute())
+        $absolute_url = $url->absolute();
+        if ($absolute_url)
         {
-            if (filter_var($url->absolute(), FILTER_VALIDATE_URL) === false || !in_array(strtolower(parse_url($url->absolute(), PHP_URL_SCHEME)), ['http', 'https'], true))
+            if (filter_var($absolute_url, FILTER_VALIDATE_URL) === false || !in_array(strtolower(parse_url($absolute_url, PHP_URL_SCHEME)), ['http', 'https'], true))
+            {
+                return false;
+            }
+
+            $host = parse_url($absolute_url, PHP_URL_HOST);
+            if (!is_string($host) || $host === '')
+            {
+                return false;
+            }
+
+            $ip_addresses = self::get_public_ip_addresses(trim($host, '[]'));
+            if ($ip_addresses === false)
             {
                 return false;
             }
 
             $server_configuration = new ServerConfiguration();
-            if ($server_configuration->has_curl_extension())
+            if (!$server_configuration->has_curl_extension())
             {
-                $curl = curl_init($url->absolute());
-                curl_setopt($curl, CURLOPT_NOBODY, true);
-                $result = curl_exec($curl);
+                return false;
+            }
 
-                if ($result !== false)
-                    $status = curl_getinfo($curl, CURLINFO_HTTP_CODE);
+            $curl = curl_init($absolute_url);
+            if ($curl === false)
+            {
+                return false;
+            }
 
+            $curl_options = [
+                CURLOPT_NOBODY => true,
+                CURLOPT_FOLLOWLOCATION => false,
+                CURLOPT_CONNECTTIMEOUT => 2,
+                CURLOPT_TIMEOUT => 3
+            ];
+
+            if (filter_var(trim($host, '[]'), FILTER_VALIDATE_IP) === false)
+            {
+                $port = parse_url($absolute_url, PHP_URL_PORT) ?? (strtolower(parse_url($absolute_url, PHP_URL_SCHEME)) === 'https' ? 443 : 80);
+                $curl_options[CURLOPT_RESOLVE] = array_map(
+                    static fn(string $ip): string => $host . ':' . $port . ':' . (str_contains($ip, ':') ? '[' . $ip . ']' : $ip),
+                    $ip_addresses
+                );
+            }
+
+            if (!curl_setopt_array($curl, $curl_options))
+            {
                 if (\PHP_VERSION_ID < 80100)
                     curl_close($curl);
+                return false;
             }
-            else
+
+            $result = curl_exec($curl);
+            if ($result !== false)
             {
-                if (function_exists('stream_context_set_default'))
-                {
-                    stream_context_set_default(['http' => ['method' => 'HEAD', 'timeout' => 1]]);
-                }
-
-                if (function_exists('get_headers'))
-                {
-                    $file_headers = @get_headers($url->absolute(), true);
-
-                    if (is_array($file_headers))
-                    {
-                        $status_list = [];
-                        foreach ($file_headers as $header)
-                        {
-                            if (!is_array($header) && preg_match('/^HTTP\/[12]\.[01] (\d\d\d)/u', $header, $matches))
-                            {
-                                $status_list[] = (int)$matches[1];
-                            }
-                        }
-                        if ($status_list)
-                        {
-                            $status = end($status_list);
-                        }
-                    }
-                    else
-                    {
-                        $status = self::STATUS_OK;
-                    }
-                }
-                else
-                {
-                    $status = self::STATUS_OK;
-                }
+                $status = curl_getinfo($curl, CURLINFO_HTTP_CODE);
             }
+
+            if (\PHP_VERSION_ID < 80100)
+                curl_close($curl);
         }
 
         return $status === self::STATUS_OK || ($status > self::STATUS_OK && $status < 400) || $status === 429;
+    }
+
+    private static function get_public_ip_addresses(string $host): array|false
+    {
+        $host = trim($host, '[]');
+        $ip_flags = FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE;
+
+        if (filter_var($host, FILTER_VALIDATE_IP) !== false)
+        {
+            return self::is_public_ip($host, $ip_flags) ? [$host] : false;
+        }
+
+        $host = rtrim($host, '.');
+        if ($host === '' || preg_match('/^(?:0x[0-9a-f]+|[0-9]+)(?:\.(?:0x[0-9a-f]+|[0-9]+))*$/iu', $host))
+        {
+            return false;
+        }
+
+        $records = @dns_get_record($host, DNS_A | DNS_AAAA);
+        if (!is_array($records))
+        {
+            return false;
+        }
+
+        $ip_addresses = [];
+        foreach ($records as $record)
+        {
+            $ip = $record['ip'] ?? $record['ipv6'] ?? null;
+            if ($ip === null)
+            {
+                continue;
+            }
+
+            if (!self::is_public_ip($ip, $ip_flags))
+            {
+                return false;
+            }
+            $ip_addresses[] = $ip;
+        }
+
+        return $ip_addresses ? array_values(array_unique($ip_addresses)) : false;
+    }
+
+    private static function is_public_ip(string $ip, int $ip_flags): bool
+    {
+        if (filter_var($ip, FILTER_VALIDATE_IP, $ip_flags) === false)
+        {
+            return false;
+        }
+
+        $packed_ip = inet_pton($ip);
+        if ($packed_ip === false)
+        {
+            return false;
+        }
+
+        if (strlen($packed_ip) === 4)
+        {
+            $non_public_ranges = [
+                ['100.64.0.0', 10],
+                ['192.0.0.0', 24],
+                ['192.0.2.0', 24],
+                ['192.88.99.0', 24],
+                ['198.18.0.0', 15],
+                ['198.51.100.0', 24],
+                ['203.0.113.0', 24],
+                ['224.0.0.0', 4]
+            ];
+        }
+        else
+        {
+            if (!self::is_ip_in_range($ip, '2000::', 3))
+            {
+                return false;
+            }
+
+            $non_public_ranges = [
+                ['2001::', 23],
+                ['2001:db8::', 32],
+                ['2002::', 16],
+                ['3fff::', 20]
+            ];
+        }
+
+        foreach ($non_public_ranges as [$network, $prefix])
+        {
+            if (self::is_ip_in_range($ip, $network, $prefix))
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private static function is_ip_in_range(string $ip, string $network, int $prefix): bool
+    {
+        $packed_ip = inet_pton($ip);
+        $packed_network = inet_pton($network);
+        if ($packed_ip === false || $packed_network === false || strlen($packed_ip) !== strlen($packed_network))
+        {
+            return false;
+        }
+
+        $full_bytes = intdiv($prefix, 8);
+        if (substr($packed_ip, 0, $full_bytes) !== substr($packed_network, 0, $full_bytes))
+        {
+            return false;
+        }
+
+        $remaining_bits = $prefix % 8;
+        if ($remaining_bits === 0)
+        {
+            return true;
+        }
+
+        $mask = (0xFF << (8 - $remaining_bits)) & 0xFF;
+        return (ord($packed_ip[$full_bytes]) & $mask) === (ord($packed_network[$full_bytes]) & $mask);
     }
 
     public static function get_url_file_size(Url $url): int
@@ -398,9 +523,9 @@ class Url
         return $regex;
     }
 
-    public static function check_wellformness(string $url, int $protocol = RegexHelper::REGEX_MULTIPLICITY_OPTIONNAL, int $user = RegexHelper::REGEX_MULTIPLICITY_OPTIONNAL, int $domain = RegexHelper::REGEX_MULTIPLICITY_OPTIONNAL, int $folders = RegexHelper::REGEX_MULTIPLICITY_OPTIONNAL, int $file = RegexHelper::REGEX_MULTIPLICITY_OPTIONNAL, int $args = RegexHelper::REGEX_MULTIPLICITY_OPTIONNAL, int $anchor = RegexHelper::REGEX_MULTIPLICITY_OPTIONNAL, bool $forbid_js = true): bool
+    public static function check_wellformness(string $url, int $protocol = RegexHelper::REGEX_MULTIPLICITY_OPTIONNAL, int $user = RegexHelper::REGEX_MULTIPLICITY_OPTIONNAL, int $domain = RegexHelper::REGEX_MULTIPLICITY_OPTIONNAL, int $folders = RegexHelper::REGEX_MULTIPLICITY_OPTIONNAL, int $file = RegexHelper::REGEX_MULTIPLICITY_OPTIONNAL, int $args = RegexHelper::REGEX_MULTIPLICITY_OPTIONNAL, bool $forbid_js = true): bool
     {
-        return (bool)preg_match('`^' . self::get_wellformness_regex($protocol, $user, $domain, $folders, $file, $args, $anchor, $forbid_js) . '$`iu', $url);
+        return (bool)preg_match('`^' . self::get_wellformness_regex($protocol, $user, $domain, $folders, $file, $args, $forbid_js) . '$`iu', $url);
     }
 
     private static function convert_url_to_absolute(array $url_params): string

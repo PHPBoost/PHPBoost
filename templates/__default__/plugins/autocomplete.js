@@ -28,7 +28,7 @@
     }
 
     function d(b) {
-        return "string" == typeof b ? a.parseJSON(b) : b
+        return "string" == typeof b ? JSON.parse(b) : b
     }
 
     function e(a, b) {
@@ -257,7 +257,7 @@
         },
         getQuery: function(b) {
             var c, d = this.options.delimiter;
-            return d ? (c = b.split(d), a.trim(c[c.length - 1])) : b
+            return d ? (c = b.split(d), c[c.length - 1].trim()) : b
         },
         getSuggestionsLocal: function(b) {
             var c, d = this,
@@ -276,10 +276,10 @@
                 h = g.options,
                 i = h.serviceUrl;
             if (h.params[h.paramName] = b, h.onSearchStart.call(g.element, h.params) !== !1) {
-                if (d = h.ignoreParams ? null : h.params, a.isFunction(h.lookup)) return void h.lookup(b, function(a) {
+                if (d = h.ignoreParams ? null : h.params, "function" == typeof h.lookup) return void h.lookup(b, function(a) {
                     g.suggestions = a.suggestions, g.suggest(), h.onSearchComplete.call(g.element, b, a.suggestions)
                 });
-                g.isLocal ? c = g.getSuggestionsLocal(b) : (a.isFunction(i) && (i = i.call(g.element, b)), e = i + "?" + a.param(d || {}), c = g.cachedResponse[e]), c && Array.isArray(c.suggestions) ? (g.suggestions = c.suggestions, g.suggest(), h.onSearchComplete.call(g.element, b, c.suggestions)) : g.isBadQuery(b) ? h.onSearchComplete.call(g.element, b, []) : (g.abortAjax(), f = {
+                g.isLocal ? c = g.getSuggestionsLocal(b) : ("function" == typeof i && (i = i.call(g.element, b)), e = i + "?" + a.param(d || {}), c = g.cachedResponse[e]), c && Array.isArray(c.suggestions) ? (g.suggestions = c.suggestions, g.suggest(), h.onSearchComplete.call(g.element, b, c.suggestions)) : g.isBadQuery(b) ? h.onSearchComplete.call(g.element, b, []) : (g.abortAjax(), f = {
                     url: i,
                     data: d,
                     type: h.type,
@@ -301,7 +301,7 @@
         hide: function() {
             var b = this,
                 c = a(b.suggestionsContainer);
-            a.isFunction(b.options.onHide) && b.visible && b.options.onHide.call(b.element, c), b.visible = !1, b.selectedIndex = -1, clearTimeout(b.onChangeTimeout), a(b.suggestionsContainer).hide(), b.signalHint(null)
+            "function" == typeof b.options.onHide && b.visible && b.options.onHide.call(b.element, c), b.visible = !1, b.selectedIndex = -1, clearTimeout(b.onChangeTimeout), a(b.suggestionsContainer).hide(), b.signalHint(null)
         },
         suggest: function() {
             if (!this.suggestions.length) return void(this.options.showNoSuggestionNotice ? this.noSuggestions() : this.hide());
@@ -322,14 +322,14 @@
                 };
             return d.triggerSelectOnValidInput && c.isExactMatch(g) ? void c.select(0) : (a.each(c.suggestions, function(a, b) {
                 e && (m += n(b, g, a)), m += '<div class="' + h + '" data-index="' + a + '">' + f(b, g, a) + "</div>"
-            }), this.adjustContainerWidth(), k.detach(), j.html(m), a.isFunction(l) && l.call(c.element, j, c.suggestions), c.fixPosition(), j.show(), d.autoSelectFirst && (c.selectedIndex = 0, j.scrollTop(0), j.children("." + h).first().addClass(i)), c.visible = !0, void c.findBestHint())
+            }), this.adjustContainerWidth(), k.detach(), j.html(m), "function" == typeof l && l.call(c.element, j, c.suggestions), c.fixPosition(), j.show(), d.autoSelectFirst && (c.selectedIndex = 0, j.scrollTop(0), j.children("." + h).first().addClass(i)), c.visible = !0, void c.findBestHint())
         },
         noSuggestions: function() {
             var b = this,
                 c = b.options.beforeRender,
                 d = a(b.suggestionsContainer),
                 e = a(b.noSuggestionsContainer);
-            this.adjustContainerWidth(), e.detach(), d.empty(), d.append(e), a.isFunction(c) && c.call(b.element, d, b.suggestions), b.fixPosition(), d.show(), b.visible = !0
+            this.adjustContainerWidth(), e.detach(), d.empty(), d.append(e), "function" == typeof c && c.call(b.element, d, b.suggestions), b.fixPosition(), d.show(), b.visible = !0
         },
         adjustContainerWidth: function() {
             var b, c = this,
@@ -360,7 +360,7 @@
             }) : b
         },
         validateOrientation: function(b, c) {
-            return b = a.trim(b || "").toLowerCase(), a.inArray(b, ["auto", "bottom", "top"]) === -1 && (b = c), b
+            return b = String(b || "").trim().toLowerCase(), a.inArray(b, ["auto", "bottom", "top"]) === -1 && (b = c), b
         },
         processResponse: function(a, b, c) {
             var d = this,
@@ -403,7 +403,7 @@
             var c = this,
                 d = c.options.onSelect,
                 e = c.suggestions[b];
-            c.currentValue = c.getValue(e.value), c.currentValue === c.el.val() || c.options.preserveInput || c.el.val(c.currentValue), c.signalHint(null), c.suggestions = [], c.selection = e, a.isFunction(d) && d.call(c.element, e)
+            c.currentValue = c.getValue(e.value), c.currentValue === c.el.val() || c.options.preserveInput || c.el.val(c.currentValue), c.signalHint(null), c.suggestions = [], c.selection = e, "function" == typeof d && d.call(c.element, e)
         },
         getValue: function(a) {
             var b, c, d = this,

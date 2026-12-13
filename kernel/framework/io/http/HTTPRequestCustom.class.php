@@ -6,7 +6,7 @@
  * @copyright   &copy; 2005-2026 PHPBoost
  * @license     https://www.gnu.org/licenses/gpl-3.0.html GNU/GPL-3.0
  * @author      Loic ROUCHON <horn@phpboost.com>
- * @version     PHPBoost 6.1 - last update: 2026 11 16
+ * @version     PHPBoost 6.1 - last update: 2026 12 13
  * @since       PHPBoost 3.0 - 2009 10 17
  * @author      Julien BRISWALTER <j1.seth@phpboost.com>
  * @author      janus57 <janus57@janus57.fr>
@@ -494,29 +494,5 @@ class HTTPRequestCustom
         }
     }
 
-    public function get_location_info_by_ip(): string
-    {
-        $url = 'http://ip-api.com/json/' . $this->get_ip_address();
-
-        // Initialisation de cURL
-        $ch = curl_init();
-        curl_setopt($ch, CURLOPT_URL, $url);
-        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-        curl_setopt($ch, CURLOPT_TIMEOUT, 5); // On évite de bloquer le script si l'API est lente
-        $response = curl_exec($ch);
-        if (\PHP_VERSION_ID < 80100)
-        {
-            curl_close($ch);
-        }
-
-        $ip_data = json_decode($response);
-
-        if ($ip_data && isset($ip_data->status) && $ip_data->status === 'success' && isset($ip_data->countryCode))
-        {
-            return $ip_data->countryCode;
-        }
-
-        return '';
-    }
 }
 ?>
