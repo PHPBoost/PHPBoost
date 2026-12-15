@@ -5,7 +5,7 @@
  * @copyright   &copy; 2005-2026 PHPBoost
  * @license     https://www.gnu.org/licenses/gpl-3.0.html GNU/GPL-3.0
  * @author      Loic ROUCHON <horn@phpboost.com>
- * @version     PHPBoost 6.1 - last update: 2026 11 23
+ * @version     PHPBoost 6.1 - last update: 2026 12 15
  * @since       PHPBoost 3.0 - 2009 12 12
  * @author      Julien BRISWALTER <j1.seth@phpboost.com>
  * @author      Arnaud GENET <elenwii@phpboost.com>
@@ -38,10 +38,10 @@ class ModuleConfiguration
     private array $url_rewrite_rules;
     private string $documentation;
     private array $features;
-    private string $item_name;
+    private string $item_name = '';
     private string $items_table_name;
     private string $categories_table_name;
-    private string $configuration_name;
+    private string $configuration_name = '';
     private string $fa_icon;
     private string $hexa_icon;
 
