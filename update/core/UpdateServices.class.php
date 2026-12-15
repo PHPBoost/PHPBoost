@@ -3,7 +3,7 @@
  * @copyright   &copy; 2005-2026 PHPBoost
  * @license     https://www.gnu.org/licenses/gpl-3.0.html GNU/GPL-3.0
  * @author      Kevin MASSY <reidlos@phpboost.com>
- * @version     PHPBoost 6.1 - last update: 2026 11 15
+ * @version     PHPBoost 6.1 - last update: 2026 12 15
  * @since       PHPBoost 3.0 - 2012 02 29
  * @author      Julien BRISWALTER <j1.seth@phpboost.com>
  * @author      mipel <mipel@phpboost.com>
@@ -1056,24 +1056,36 @@ class UpdateServices
 
         foreach ($directories as $dir)
         {
-            $iniFile  = $dir . '/config.ini';
+            $ini_file  = $dir . '/config.ini';
             $dir_name = basename($dir);
 
             // Check if the config.ini file exists in this folder
-            if (file_exists($iniFile))
+            if (file_exists($ini_file))
             {
                 // Parse the .ini file in a secure way
-                $config = parse_ini_file($iniFile);
+                $config = parse_ini_file($ini_file);
 
                 // Specifically for the "gallery" module, copy the "pics" folder to the new location if it exists
                 if ($dir_name === 'gallery')
                 {
-                    $sourcePics = PATH_TO_ROOT . '/gallery/pics';
-                    $destPics   = PATH_TO_ROOT . '/modules/gallery/pics';
+                    $source_folder = PATH_TO_ROOT . '/gallery/pics';
+                    $dest_folder   = PATH_TO_ROOT . '/modules/gallery/pics';
 
-                    if (is_dir($sourcePics))
+                    if (is_dir($source_folder))
                     {
-                        $this->copyDirectory($sourcePics, $destPics);
+                        $this->copyDirectory($source_folder, $dest_folder);
+                    }
+                }
+
+                // Specifically for the "stats" module, copy the "cache" folder to the new location if it exists
+                if ($dir_name === 'stats')
+                {
+                    $source_folder = PATH_TO_ROOT . '/stats/cache';
+                    $dest_folder   = PATH_TO_ROOT . '/modules/stats/cache';
+
+                    if (is_dir($source_folder))
+                    {
+                        $this->copyDirectory($source_folder, $dest_folder);
                     }
                 }
 
