@@ -8,7 +8,7 @@
  * @copyright   &copy; 2005-2026 PHPBoost
  * @license     https://www.gnu.org/licenses/gpl-3.0.html GNU/GPL-3.0
  * @author      Benoit SAUTEL <ben.popeye@phpboost.com>
- * @version     PHPBoost 6.1 - last update: 2026 11 02
+ * @version     PHPBoost 6.1 - last update: 2026 12 18
  * @since       PHPBoost 3.0 - 2009 09 28
  * @author      Loic ROUCHON <horn@phpboost.com>
  * @author      Julien BRISWALTER <j1.seth@phpboost.com>
@@ -97,7 +97,6 @@ class Environment
 
         //check (if function is enabled) and setup php for working with Unicode data
         if (function_exists('mb_internal_encoding')) {mb_internal_encoding('UTF-8');}
-        if (function_exists('mb_regex_encoding')) {mb_regex_encoding('UTF-8');}
         if (function_exists('mb_language')) {mb_language('uni');}
         ob_start('mb_output_handler');
 
