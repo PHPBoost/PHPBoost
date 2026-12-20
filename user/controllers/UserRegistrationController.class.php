@@ -222,7 +222,7 @@ class UserRegistrationController extends AbstractController
 
 		if (!$has_error && $user_id)
 		{
-			HooksService::execute_hook_action('user_registration', $user_id, array_merge($user->get_properties(), ['title' => $user->get_display_name(), 'url' => UserUrlBuilder::profile($user_id)->rel()]));
+			HooksService::execute_hook_action('user_registration', 'user', array_merge($user->get_properties(), ['title' => $user->get_display_name(), 'url' => UserUrlBuilder::profile($user_id)->rel()]));
 			UserRegistrationService::send_email_confirmation($user_id, $user->get_email(), $this->form->get_value('display_name'), $login, $this->form->get_value('password'), $registration_pass);
 
 			$this->confirm_registration($user_id);

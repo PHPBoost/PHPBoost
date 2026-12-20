@@ -78,11 +78,11 @@ class HooksService
     /**
      * Execute all Hook child classes functions defined for a requested action
      * @param string $action Name of the requested action
-     * @param string|int $module_id Module ID, or user ID for user actions
+     * @param string $module_id Id of the current module
      * @param array $properties (optional) Properties of the item (title, content, ...)
      * @param string $description (optional) Description of the action
      */
-    public static function execute_hook_action(string $action, string|int $module_id, array $properties = [], string $description = ''): void
+    public static function execute_hook_action(string $action, string $module_id, array $properties = [], string $description = ''): void
     {
         $action_function = 'on_' . $action . '_action';
 

@@ -306,7 +306,7 @@ class UserEditProfileController extends AbstractController
 		if ($this->user->get_level() != User::ADMINISTRATOR_LEVEL || ($this->user->get_level() == User::ADMINISTRATOR_LEVEL && $this->user->get_id() != AppContext::get_current_user()->get_id()) || ($this->user->get_level() == User::ADMINISTRATOR_LEVEL && $this->user->get_id() == AppContext::get_current_user()->get_id() && UserService::count_admin_members() > 1))
 		{
 			UserService::delete_by_id($this->user->get_id());
-			HooksService::execute_hook_action('delete_user', $this->user->get_id(), array_merge($this->user->get_properties(), ['title' => $this->user->get_display_name()]));
+			HooksService::execute_hook_action('delete_user', 'user', array_merge($this->user->get_properties(), ['title' => $this->user->get_display_name()]));
 		}
 
 		if ($this->user->get_id() == AppContext::get_current_user()->get_id())
@@ -350,7 +350,7 @@ class UserEditProfileController extends AbstractController
 
 			if ($old_level != $level)
             {
-				HooksService::execute_hook_action('user_change_level', $user_id, array_merge($this->user->get_properties(), ['title' => $this->user->get_display_name(), 'url' => UserUrlBuilder::profile($user_id)->rel()]), UserService::get_level_lang($this->user->get_level()));
+				HooksService::execute_hook_action('user_change_level', 'user', array_merge($this->user->get_properties(), ['title' => $this->user->get_display_name(), 'url' => UserUrlBuilder::profile($user_id)->rel()]), UserService::get_level_lang($this->user->get_level()));
             }
 		}
 
@@ -456,7 +456,7 @@ class UserEditProfileController extends AbstractController
 			if (!empty($user_warning) && $user_warning != $this->user->get_warning_percentage())
 			{
 				MemberSanctionManager::caution($user_id, $user_warning, MemberSanctionManager::SEND_MP, str_replace('%level%', $user_warning, $this->lang['user.warning.level.changed']));
-				HooksService::execute_hook_action('user_warning', $user_id, array_merge($this->user->get_properties(), ['title' => $this->user->get_display_name(), 'url' => UserUrlBuilder::profile($user_id)->rel(), 'warning_percentage' => $user_warning]), $user_warning . ' %');
+				HooksService::execute_hook_action('user_warning', 'user', array_merge($this->user->get_properties(), ['title' => $this->user->get_display_name(), 'url' => UserUrlBuilder::profile($user_id)->rel(), 'warning_percentage' => $user_warning]), $user_warning . ' %');
 			}
 			elseif (empty($user_warning))
 			{
@@ -467,7 +467,7 @@ class UserEditProfileController extends AbstractController
 			if (!empty($user_readonly) && $user_readonly != $this->user->get_delay_readonly())
 			{
 				MemberSanctionManager::remove_write_permissions($user_id, time() + $user_readonly, MemberSanctionManager::SEND_MP, str_replace('%date%', $this->form->get_value('user_readonly')->get_label(), $this->lang['user.readonly.changed']));
-				HooksService::execute_hook_action('user_punishment', $user_id, array_merge($this->user->get_properties(), ['title' => $this->user->get_display_name(), 'url' => UserUrlBuilder::profile($user_id)->rel(), 'delay_readonly' => $user_readonly]), isset($sanctions_duration[$user_readonly]) ? $sanctions_duration[$user_readonly] : '');
+				HooksService::execute_hook_action('user_punishment', 'user', array_merge($this->user->get_properties(), ['title' => $this->user->get_display_name(), 'url' => UserUrlBuilder::profile($user_id)->rel(), 'delay_readonly' => $user_readonly]), isset($sanctions_duration[$user_readonly]) ? $sanctions_duration[$user_readonly] : '');
 			}
 			elseif (empty($user_readonly))
 			{
@@ -478,7 +478,7 @@ class UserEditProfileController extends AbstractController
 			if (!empty($user_ban) && $user_ban != $this->user->get_delay_banned())
 			{
 				MemberSanctionManager::banish($user_id, time() + $user_ban, MemberSanctionManager::SEND_MAIL);
-				HooksService::execute_hook_action('user_ban', $user_id, array_merge($this->user->get_properties(), ['title' => $this->user->get_display_name(), 'url' => UserUrlBuilder::profile($user_id)->rel(), 'delay_banned' => $user_ban]), isset($sanctions_duration[$user_ban]) ? $sanctions_duration[$user_ban] : '');
+				HooksService::execute_hook_action('user_ban', 'user', array_merge($this->user->get_properties(), ['title' => $this->user->get_display_name(), 'url' => UserUrlBuilder::profile($user_id)->rel(), 'delay_banned' => $user_ban]), isset($sanctions_duration[$user_ban]) ? $sanctions_duration[$user_ban] : '');
 			}
 			elseif ($user_ban != $this->user->get_delay_banned())
 			{
@@ -490,13 +490,13 @@ class UserEditProfileController extends AbstractController
 		if ($this->user->get_display_name() != $user_properties['display_name'])
 		{
 			$description = StringVars::replace_vars($this->lang['user.change.profile.field.description'], ['field' => $this->lang['user.display.name'], 'old_value' => $user_properties['display_name'], 'new_value' => $this->user->get_display_name()]);
-			HooksService::execute_hook_action('user_change_display_name', $user_id, array_merge($this->user->get_properties(), ['title' => $this->user->get_display_name(), 'url' => UserUrlBuilder::profile($user_id)->rel()]), $description);
+			HooksService::execute_hook_action('user_change_display_name', 'user', array_merge($this->user->get_properties(), ['title' => $this->user->get_display_name(), 'url' => UserUrlBuilder::profile($user_id)->rel()]), $description);
 		}
 
 		if ($this->user->get_email() != $user_properties['email'])
 		{
 			$description = StringVars::replace_vars($this->lang['user.change.profile.field.description'], ['field' => $this->lang['user.email'], 'old_value' => $user_properties['email'], 'new_value' => $this->user->get_email()]);
-			HooksService::execute_hook_action('user_change_email', $user_id, array_merge($this->user->get_properties(), ['title' => $this->user->get_display_name(), 'url' => UserUrlBuilder::profile($user_id)->rel()]), $description);
+			HooksService::execute_hook_action('user_change_email', 'user', array_merge($this->user->get_properties(), ['title' => $this->user->get_display_name(), 'url' => UserUrlBuilder::profile($user_id)->rel()]), $description);
 		}
 
 		if (!$has_error)

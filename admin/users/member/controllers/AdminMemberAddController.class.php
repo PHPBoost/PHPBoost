@@ -157,7 +157,7 @@ class AdminMemberAddController extends DefaultAdminController
 			$registration_pass = UserAccountsConfig::load()->get_member_accounts_validation_method() == UserAccountsConfig::MAIL_USER_ACCOUNTS_VALIDATION ? KeyGenerator::generate_key(15) : '';
 			UserRegistrationService::send_email_confirmation($user_id, $user->get_email(), $user->get_display_name(), $login, $password, $registration_pass, true);
 
-			HooksService::execute_hook_action('add_user', $user_id, array_merge($user->get_properties(), ['title' => $user->get_display_name(), 'url' => UserUrlBuilder::profile($user_id)->rel()]));
+			HooksService::execute_hook_action('add_user', 'user', array_merge($user->get_properties(), ['title' => $user->get_display_name(), 'url' => UserUrlBuilder::profile($user_id)->rel()]));
 		}
 
 		return $user->get_display_name();

@@ -5,7 +5,7 @@
  * @copyright   &copy; 2005-2026 PHPBoost
  * @license     https://www.gnu.org/licenses/gpl-3.0.html GNU/GPL-3.0
  * @author      Julien BRISWALTER <j1.seth@phpboost.com>
- * @version     PHPBoost 6.1 - last update: 2026 11 09
+ * @version     PHPBoost 6.1 - last update: 2026 12 20
  * @since       PHPBoost 6.0 - 2021 09 14
  * @author      Sebastien LARTIGUE <babsolune@phpboost.com>
 */
@@ -134,99 +134,99 @@ abstract class Hook implements ExtensionPoint
 
 	/**
 	 * Execute action after user warning if needed.
-	 * @param int $user_id Id of the user that receives the warning
+	 * @param string $module_id Name of the current module
 	 * @param array $properties Properties of the user (id, display_name, ...)
 	 * @param string $description Optional description of the action
 	 */
-	public function on_user_warning_action(int $user_id, array $properties, string $description = ''): bool
+	public function on_user_warning_action(string $module_id, array $properties, string $description = ''): bool
 	{
 		return true;
 	}
 
 	/**
 	 * Execute action after user punishment if needed.
-	 * @param int $user_id Id of the user that receives the punishment
+	 * @param string $module_id Name of the current module
 	 * @param array $properties Properties of the user (id, display_name, ...)
 	 * @param string $description Optional description of the action
 	 */
-	public function on_user_punishment_action(int $user_id, array $properties, string $description = ''): bool
+	public function on_user_punishment_action(string $module_id, array $properties, string $description = ''): bool
 	{
 		return true;
 	}
 
 	/**
 	 * Execute action after user ban if needed.
-	 * @param int $user_id Id of the user that receives the ban
+	 * @param string $module_id Name of the current module
 	 * @param array $properties Properties of the user (id, display_name, ...)
 	 * @param string $description Optional description of the action
 	 */
-	public function on_user_ban_action(int $user_id, array $properties, string $description = ''): bool
+	public function on_user_ban_action(string $module_id, array $properties, string $description = ''): bool
 	{
 		return true;
 	}
 
 	/**
 	 * Execute action after user level changed by an admin if needed.
-	 * @param int $user_id Id of the user whom level is changed
+	 * @param string $module_id Name of the current module
 	 * @param array $properties Properties of the user (id, display_name, ...)
 	 * @param string $description Optional description of the action
 	 */
-	public function on_user_change_level_action(int $user_id, array $properties, string $description = ''): bool
+	public function on_user_change_level_action(string $module_id, array $properties, string $description = ''): bool
 	{
 		return true;
 	}
 
 	/**
 	 * Execute action after user email change if needed.
-	 * @param int $user_id Id of the user whom email is changed
+	 * @param string $module_id Name of the current module
 	 * @param array $properties Properties of the user (id, display_name, ...)
 	 * @param string $description Optional description of the action
 	 */
-	public function on_user_change_email_action(int $user_id, array $properties, string $description = ''): bool
+	public function on_user_change_email_action(string $module_id, array $properties, string $description = ''): bool
 	{
 		return true;
 	}
 
 	/**
 	 * Execute action after user display name change if needed.
-	 * @param int $user_id Id of the user whom display name is changed
+	 * @param string $module_id Name of the current module
 	 * @param array $properties Properties of the user (id, display_name, ...)
 	 * @param string $description Optional description of the action
 	 */
-	public function on_user_change_display_name_action(int $user_id, array $properties, string $description = ''): bool
+	public function on_user_change_display_name_action(string $module_id, array $properties, string $description = ''): bool
 	{
 		return true;
 	}
 
 	/**
 	 * Execute action after a new user registration if needed.
-	 * @param int $user_id Id of the user who just registered
+	 * @param string $module_id Name of the current module
 	 * @param array $properties Properties of the user (id, display_name, ...)
 	 * @param string $description Optional description of the action
 	 */
-	public function on_user_registration_action(int $user_id, array $properties, string $description = ''): bool
+	public function on_user_registration_action(string $module_id, array $properties, string $description = ''): bool
 	{
 		return true;
 	}
 
 	/**
 	 * Execute action after user account add if needed.
-	 * @param int $user_id Id of the user who just registered
+	 * @param string $module_id Name of the current module
 	 * @param array $properties Properties of the user (id, display_name, ...)
 	 * @param string $description Optional description of the action
 	 */
-	public function on_add_user_action(int $user_id, array $properties, string $description = ''): bool
+	public function on_add_user_action(string $module_id, array $properties, string $description = ''): bool
 	{
 		return true;
 	}
 
 	/**
 	 * Execute action after user account removal if needed.
-	 * @param int $user_id Id of the user who just registered
+	 * @param string $module_id Name of the current module
 	 * @param array $properties Properties of the user (id, display_name, ...)
 	 * @param string $description Optional description of the action
 	 */
-	public function on_delete_user_action(int $user_id, array $properties, string $description = ''): bool
+	public function on_delete_user_action(string $module_id, array $properties, string $description = ''): bool
 	{
 		return true;
 	}

@@ -148,7 +148,7 @@ class UserUsersListController extends AbstractController
 								UserService::delete_by_id($user->get_id());
 							}
 							catch (RowNotFoundException $ex) {}
-							HooksService::execute_hook_action('delete_user', $user->get_id(), array_merge($user->get_properties(), ['title' => $user->get_display_name()]));
+							HooksService::execute_hook_action('delete_user', 'user', array_merge($user->get_properties(), ['title' => $user->get_display_name()]));
 						}
 						if ($user->is_admin() && UserService::count_admin_members() == 1)
                         {
