@@ -3,7 +3,7 @@
  * @copyright   &copy; 2005-2026 PHPBoost
  * @license     https://www.gnu.org/licenses/gpl-3.0.html GNU/GPL-3.0
  * @author      Kevin MASSY <reidlos@phpboost.com>
- * @version     PHPBoost 6.1 - last update: 2026 11 15
+ * @version     PHPBoost 6.1 - last update: 2026 12 20
  * @since       PHPBoost 3.0 - 2010 12 27
  * @author      Julien BRISWALTER <j1.seth@phpboost.com>
  * @author      Sebastien LARTIGUE <babsolune@phpboost.com>
@@ -157,7 +157,7 @@ class AdminMemberAddController extends DefaultAdminController
 			$registration_pass = UserAccountsConfig::load()->get_member_accounts_validation_method() == UserAccountsConfig::MAIL_USER_ACCOUNTS_VALIDATION ? KeyGenerator::generate_key(15) : '';
 			UserRegistrationService::send_email_confirmation($user_id, $user->get_email(), $user->get_display_name(), $login, $password, $registration_pass, true);
 
-			HooksService::execute_hook_action('add_user', 'user', array_merge($user->get_properties(), ['title' => $user->get_display_name(), 'url' => UserUrlBuilder::profile($user_id)->rel()]));
+			HooksService::execute_hook_action('add_user', $user_id, array_merge($user->get_properties(), ['title' => $user->get_display_name(), 'url' => UserUrlBuilder::profile($user_id)->rel()]));
 		}
 
 		return $user->get_display_name();

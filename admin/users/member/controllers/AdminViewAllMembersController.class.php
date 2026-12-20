@@ -3,7 +3,7 @@
  * @copyright   &copy; 2005-2026 PHPBoost
  * @license     https://www.gnu.org/licenses/gpl-3.0.html GNU/GPL-3.0
  * @author      Kevin MASSY <reidlos@phpboost.com>
- * @version     PHPBoost 6.1 - last update: 2026 11 15
+ * @version     PHPBoost 6.1 - last update: 2026 12 20
  * @since       PHPBoost 3.0 - 2010 02 28
  * @author      Julien BRISWALTER <j1.seth@phpboost.com>
  * @author      Arnaud GENET <elenwii@phpboost.com>
@@ -97,7 +97,7 @@ class AdminViewAllMembersController extends DefaultAdminController
 				$delete_link = new DeleteLinkHTMLElement('', '', ['disabled' => true]);
             }
 
-			$user_group_color = User::get_group_color($user->get_groups(), $user->get_level(), true);
+			$user_group_color = User::get_group_color($user->get_groups(), $user->get_level());
 
 			$results[] = new HTMLTableRow([
 				new HTMLTableRowCell(new LinkHTMLElement(UserUrlBuilder::profile($user->get_id()), $user->get_display_name(), (!empty($user_group_color) ? ['style' => 'color: ' . $user_group_color] : []), UserService::get_level_class($user->get_level()))),
@@ -138,7 +138,7 @@ class AdminViewAllMembersController extends DefaultAdminController
 								UserService::delete_by_id($user->get_id());
 							}
 							catch (RowNotFoundException $ex) {}
-							HooksService::execute_hook_action('delete_user', 'user', array_merge($user->get_properties(), ['title' => $user->get_display_name()]));
+							HooksService::execute_hook_action('delete_user', $user->get_id(), array_merge($user->get_properties(), ['title' => $user->get_display_name()]));
 						}
 						if ($user->is_admin() && UserService::count_admin_members() == 1)
                         {

@@ -5,7 +5,7 @@
  * @copyright   &copy; 2005-2026 PHPBoost
  * @license     https://www.gnu.org/licenses/gpl-3.0.html GNU/GPL-3.0
  * @author      Julien BRISWALTER <j1.seth@phpboost.com>
- * @version     PHPBoost 6.1 - last update: 2026 11 09
+ * @version     PHPBoost 6.1 - last update: 2026 12 20
  * @since       PHPBoost 6.0 - 2021 09 14
  * @author      Sebastien LARTIGUE <babsolune@phpboost.com>
 */
@@ -78,11 +78,11 @@ class HooksService
     /**
      * Execute all Hook child classes functions defined for a requested action
      * @param string $action Name of the requested action
-     * @param string $module_id Id of the current module
+     * @param string|int $module_id Module ID, or user ID for user actions
      * @param array $properties (optional) Properties of the item (title, content, ...)
      * @param string $description (optional) Description of the action
      */
-    public static function execute_hook_action(string $action, string $module_id, array $properties = [], string $description = ''): void
+    public static function execute_hook_action(string $action, string|int $module_id, array $properties = [], string $description = ''): void
     {
         $action_function = 'on_' . $action . '_action';
 
