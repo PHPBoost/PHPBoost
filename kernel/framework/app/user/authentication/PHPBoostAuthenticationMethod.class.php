@@ -35,7 +35,7 @@ class PHPBoostAuthenticationMethod extends AuthenticationMethod
 	private string $registration_pass = '';
 
 	private int $connection_attempts = 0;
-	private int $last_connection_date;
+	private int $last_connection_date = 0;
 
 	public function __construct(string $login, string $password)
 	{
