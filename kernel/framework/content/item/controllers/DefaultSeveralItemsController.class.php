@@ -5,7 +5,7 @@
  * @copyright   &copy; 2005-2026 PHPBoost
  * @license     https://www.gnu.org/licenses/gpl-3.0.html GNU/GPL-3.0
  * @author      Julien BRISWALTER <j1.seth@phpboost.com>
- * @version     PHPBoost 6.1 - last update: 2026 11 16
+ * @version     PHPBoost 6.1 - last update: 2026 12 28
  * @since       PHPBoost 6.0 - 2020 01 22
  * @author      Sebastien LARTIGUE <babsolune@phpboost.com>
  * @author      xela <xela@phpboost.com>
@@ -48,7 +48,19 @@ class DefaultSeveralItemsController extends AbstractItemController
 		$requested_sort_field = $this->request->get_getstring('field', '');
 		$requested_sort_mode = $this->request->get_getstring('sort', '');
 
-		$this->member = AppContext::get_request()->get_getint('user_id', 0) ? UserService::get_user(AppContext::get_request()->get_getint('user_id', 0)) : null;
+		$user_id = AppContext::get_request()->get_getint('user_id', 0);
+        if ($user_id)
+        {
+            $member = UserService::get_user($user_id);
+            if ($member instanceof User)
+            {
+                $this->member = $member;
+            }
+            else
+            {
+                DispatchManager::redirect(PHPBoostErrors::unexisting_element());
+            }
+        }
         $this->sort_field = (in_array($requested_sort_field, array_keys($this->module_item->get_sorting_fields_list())) ? $requested_sort_field : $this->config->get_items_default_sort_field());
 		$this->sort_mode = (in_array(TextHelper::strtoupper($requested_sort_mode), [Item::ASC, Item::DESC]) ? $requested_sort_mode : $this->config->get_items_default_sort_mode());
 		$this->page = $this->request->get_getint('page', 1);
