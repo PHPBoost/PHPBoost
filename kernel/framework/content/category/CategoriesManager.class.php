@@ -7,7 +7,7 @@
  * @copyright   &copy; 2005-2026 PHPBoost
  * @license     https://www.gnu.org/licenses/gpl-3.0.html GNU/GPL-3.0
  * @author      Kevin MASSY <reidlos@phpboost.com>
- * @version     PHPBoost 6.1 - last update: 2026 11 05
+ * @version     PHPBoost 6.1 - last update: 2026 12 30
  * @since       PHPBoost 4.0 - 2013 01 29
  * @author      Julien BRISWALTER <j1.seth@phpboost.com>
  * @author      Arnaud GENET <elenwii@phpboost.com>
@@ -44,7 +44,7 @@ class CategoriesManager
 		$id_parent = $category->get_id_parent();
 
 		$max_order = $this->db_querier->get_column_value($this->table_name, 'MAX(c_order)', 'WHERE id_parent=:id_parent', ['id_parent' => $id_parent]);
-		$max_order = NumberHelper::numeric($max_order);
+		$max_order = NumberHelper::numeric($max_order ?? 0);
 
 		if ($this->get_categories_cache()->category_exists($id_parent))
 		{
@@ -111,7 +111,7 @@ class CategoriesManager
 			if (!array_key_exists($id_parent, $children))
 			{
 				$max_order = $this->db_querier->get_column_value($this->table_name, 'MAX(c_order)', 'WHERE id_parent=:id_parent', ['id_parent' => $id_parent]);
-				$max_order = NumberHelper::numeric($max_order);
+				$max_order = NumberHelper::numeric($max_order ?? 0);
 
 				if ($position <= 0 || $position > $max_order)
 				{
@@ -199,7 +199,7 @@ class CategoriesManager
 			if (!array_key_exists($id_parent, $children))
 			{
 				$max_order = $this->db_querier->get_column_value($this->table_name, 'MAX(c_order)', 'WHERE id_parent=:id_parent', ['id_parent' => $id_parent]);
-				$max_order = NumberHelper::numeric($max_order);
+				$max_order = NumberHelper::numeric($max_order ?? 0);
 
 				if ($position <= 0 || $position > $max_order)
 				{
