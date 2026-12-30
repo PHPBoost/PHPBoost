@@ -7,7 +7,7 @@
  * @copyright   &copy; 2005-2026 PHPBoost
  * @license     https://www.gnu.org/licenses/gpl-3.0.html GNU/GPL-3.0
  * @author      Regis VIARRE <crowkait@phpboost.com>
- * @version     PHPBoost 6.1 - last update: 2026 11 20
+ * @version     PHPBoost 6.1 - last update: 2026 12 30
  * @since       PHPBoost 2.0 - 2008 07 26
  * @author      Benoit SAUTEL <ben.popeye@phpboost.com>
  * @author      Julien BRISWALTER <j1.seth@phpboost.com>
@@ -296,14 +296,19 @@ class Authorizations
 
         if ($mode == self::AUTH_PARENT_PRIORITY)
         {
-            $parent_guest_auth = isset($parent['r-1']) ? $parent['r-1'] : 0;
-            $parent_member_auth = isset($parent['r0']) ? $parent['r0'] : 0;
+            $parent_guest_auth = (isset($parent['r-1']) ? $parent['r-1'] : 0) & $auth_bit;
+            $parent_member_auth = (isset($parent['r0']) ? $parent['r0'] : 0) & $auth_bit;
 
             foreach ($parent as $key => $value)
             {
-                if ($bit = ($value & $auth_bit) || $parent_guest_auth || $parent_member_auth)
+                $bit = $value & $auth_bit;
+                $child_auth = (isset($child[$key]) ? $child[$key] : 0) & $auth_bit;
+                $child_guest_auth = (isset($child['r-1']) ? $child['r-1'] : 0) & $auth_bit;
+                $child_member_auth = (isset($child['r0']) ? $child['r0'] : 0) & $auth_bit;
+
+                if ($bit || $parent_guest_auth || $parent_member_auth)
                 {
-                    if (!empty($child[$key]) || ($parent_guest_auth && !empty($child['r-1'])) || ($parent_guest_auth && !empty($child['r-1']) && $parent_member_auth && !empty($child['r0'])))
+                    if ($child_auth || ($parent_guest_auth && $child_guest_auth) || ($parent_guest_auth && $child_guest_auth && $parent_member_auth && $child_member_auth))
                     {
                         $merged[$key] = $auth_bit;
                     }
@@ -320,11 +325,12 @@ class Authorizations
             }
             foreach ($child as $key => $value)
             {
-                if (!empty($value) || ($parent_guest_auth && !empty($merged['r-1'])))
+                $child_auth = $value & $auth_bit;
+                if ($child_auth || ($parent_guest_auth && !empty($merged['r-1'])))
                 {
                     $merged[$key] = $parent_guest_auth;
                 }
-                if (!empty($value) || ($parent_guest_auth && !empty($merged['r-1']) && $parent_member_auth && !empty($merged['r0'])))
+                if ($child_auth || ($parent_guest_auth && !empty($merged['r-1']) && $parent_member_auth && !empty($merged['r0'])))
                 {
                     $merged[$key] = $parent_member_auth;
                 }
