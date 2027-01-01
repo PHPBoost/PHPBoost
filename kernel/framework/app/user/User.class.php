@@ -3,7 +3,7 @@
  * This class represents a user
  * @package     PHPBoost
  * @subpackage  User
- * @copyright   &copy; 2005-2026 PHPBoost
+ * @copyright   &copy; 2005-2027 PHPBoost
  * @license     https://www.gnu.org/licenses/gpl-3.0.html GNU/GPL-3.0
  * @author      Kevin MASSY <reidlos@phpboost.com>
  * @version     PHPBoost 6.1 - last update: 2026 12 10

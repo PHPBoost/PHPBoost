@@ -2,7 +2,7 @@
 /**
  * @deprecated
  * This class helps you to generate the backup file of your data base.
- * @copyright   &copy; 2005-2026 PHPBoost
+ * @copyright   &copy; 2005-2027 PHPBoost
  * @license     https://www.gnu.org/licenses/gpl-3.0.html GNU/GPL-3.0
  * @author      Benoit SAUTEL <ben.popeye@phpboost.com>
  * @version     PHPBoost 6.1 - last update: 2026 10 24

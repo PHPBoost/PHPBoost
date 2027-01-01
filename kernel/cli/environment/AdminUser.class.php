@@ -1,7 +1,7 @@
 <?php
 /**
  * This class manage user, it provide you methods to get or modify user informations, moreover methods allow you to control user authorizations
- * @copyright   &copy; 2005-2026 PHPBoost
+ * @copyright   &copy; 2005-2027 PHPBoost
  * @license     https://www.gnu.org/licenses/gpl-3.0.html GNU/GPL-3.0
  * @author      Loic ROUCHON <horn@phpboost.com>
  * @version     PHPBoost 6.1 - last update: 2026 05 19

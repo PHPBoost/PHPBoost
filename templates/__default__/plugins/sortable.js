@@ -1,6 +1,6 @@
 /**
  * Sortable 1.15.7
- * @copyright   &copy; 2005-2026 PHPBoost - 2012 Jonas von Andrian
+ * @copyright   &copy; 2005-2027 PHPBoost - 2012 Jonas von Andrian
  * @license     https://www.opensource.org/licenses/mit-license.php
  * @author	    RubaXa   <trash@rubaxa.org>
  * @author	    owenm    <owen23355@gmail.com>

@@ -6,7 +6,7 @@
  * This is very efficient and has an infinite life span (in fact it's the Web server's one).
  * @package     IO
  * @subpackage  Data\store
- * @copyright   &copy; 2005-2026 PHPBoost
+ * @copyright   &copy; 2005-2027 PHPBoost
  * @license     https://www.gnu.org/licenses/gpl-3.0.html GNU/GPL-3.0
  * @author      Benoit SAUTEL <ben.popeye@phpboost.com>
  * @version     PHPBoost 6.1 - last update: 2026 11 11
